@@ -30,7 +30,7 @@ const defaultRegions: Region[] = [
     id: "north",
     label: "North Goa",
     tag: "North Goa",
-    areas: ["Assagao", "Aldona", "Mandrem", "Vagator", "Anjuna", "Calangute"],
+    areas: ["Assagao", "Aldona", "Mandrem", "Vagator", "Anjuna", "Calangute", "Porvorim"],
     image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1400&q=90",
     span: "lg:col-span-6",
   },
@@ -51,7 +51,7 @@ export default function AreasWeCover({
       Areas We <span className="italic text-rosegold-500">Cover</span> Across Goa
     </>
   ),
-  description = "Our listings span both North and South Goa. Here are some of the areas we regularly work in.",
+  description = "Looking for real estate agents in Goa who know both sides of the state? Here are some areas we regularly work in.",
   regions = defaultRegions,
   cta = { label: "Browse Properties by Location", href: "/buy" },
 }: AreasWeCoverProps) {

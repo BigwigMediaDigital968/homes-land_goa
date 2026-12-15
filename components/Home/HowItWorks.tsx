@@ -11,19 +11,19 @@ const steps = [
     number: "01",
     title: "Share Your Requirement",
     description:
-      "Tell us your budget, location preference, and property type, or share your property details if you're selling.",
+      "Tell us your budget, location and property type, or share the details of the property you are selling.",
   },
   {
     number: "02",
     title: "Review Suitable Options",
     description:
-      "We shortlist matching properties for buyers, or identify interested buyers for sellers.",
+      "We shortlist matching properties for buyers, or find interested buyers for sellers.",
   },
   {
     number: "03",
     title: "Visit and Evaluate",
     description:
-      "Arrange a site visit, review documentation, and confirm pricing.",
+      "Arrange a site visit, review documents, and confirm pricing.",
   },
   {
     number: "04",

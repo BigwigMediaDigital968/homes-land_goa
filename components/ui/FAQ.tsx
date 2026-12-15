@@ -12,7 +12,7 @@ interface FAQItem {
 }
 
 interface FAQProps {
-  faqs?: FAQItem[];
+  faqs: FAQItem[];
   title?: React.ReactNode;
   subtitle?: string;
   /** Closing call-out copy and button; defaults match the Home page. */
@@ -21,46 +21,8 @@ interface FAQProps {
   ctaHref?: string;
 }
 
-const defaultFaqs: FAQItem[] = [
-  {
-    question:
-      "What legal due diligence is performed for properties in North Goa?",
-    answer:
-      "We review basic property documentation before a listing is shared, and recommend involving a property lawyer for a full legal review before you close a transaction.",
-  },
-  {
-    question:
-      "How does the purchase process work for NRIs and foreign citizens?",
-    answer:
-      "We can guide you through our general search and viewing process. For eligibility and regulatory questions specific to NRIs or foreign nationals, we recommend confirming details with a property lawyer.",
-  },
-  {
-    question:
-      "Can you assist with restoring or preserving Portuguese heritage bungalows?",
-    answer:
-      "If you're specifically looking for a heritage property, let us know and we'll try to match you with relevant listings and connect you with professionals who specialize in restoration.",
-  },
-  {
-    question:
-      "What are the current trends in micro markets like Assagao and Aldona?",
-    answer:
-      "Demand and pricing vary by area and season. Our team can walk you through what we're currently seeing in the specific location you're interested in.",
-  },
-  {
-    question:
-      "Do you help with renting property in Goa, not just buying and selling?",
-    answer:
-      "Yes, we also assist with short-term and long-term rentals across Goa.",
-  },
-  {
-    question: "How do I get in touch with Homes & Land Goa?",
-    answer:
-      "You can call or WhatsApp us at +91 96238 58108, email info@homesandlandgoa.com, or visit us at Casa Lotus, Porba Vaddo, Calangute.",
-  },
-];
-
 export default function FAQ({
-  faqs = defaultFaqs,
+  faqs,
   title = (
     <>
       Frequently Asked{" "}
@@ -68,7 +30,7 @@ export default function FAQ({
     </>
   ),
   subtitle = "Advisory & Compliance",
-  ctaText = "Our team is available to answer questions and set up a viewing.",
+  ctaText = "Our team is available to answer them and set up a viewing.",
   ctaLabel = "Talk to Our Team",
   ctaHref = "/contacts",
 }: FAQProps) {

@@ -49,15 +49,15 @@ export default function UpcomingProjectsPreview() {
           variants={fadeUpVariants}
           className="font-serif text-4xl sm:text-5xl font-light text-fg tracking-tight mb-6"
         >
-          New Projects in Goa, <span className="italic text-rosegold-500">Coming Soon</span>
+          Upcoming <span className="italic text-rosegold-500">Projects</span> in Goa
         </motion.h2>
 
         <motion.p
           variants={fadeUpVariants}
           className="font-sans text-sm sm:text-base text-fg-muted leading-relaxed max-w-xl mx-auto mb-10"
         >
-          We regularly add new residential projects to our listings across Goa. If none of our
-          current properties fit your requirements, take a look at what&apos;s coming up next.
+          We regularly add new residential projects to our listings. If our current properties do
+          not fit your needs, take a look at what is coming next.
         </motion.p>
 
         <motion.div variants={fadeUpVariants}>

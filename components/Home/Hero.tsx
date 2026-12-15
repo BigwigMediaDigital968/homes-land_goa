@@ -90,7 +90,7 @@ export default function Hero() {
               variants={fadeUpVariants}
               className="text-4xl sm:text-5xl md:text-6xl font-light text-fg leading-[1.05] tracking-tight font-serif"
             >
-              Find the Property in Goa, <br className="hidden md:inline" />
+              Your Property Dealer in Goa, <br className="hidden md:inline" />
               <span className="italic font-normal text-primary font-serif relative">
                 With People Who Know the Market
               </span>
@@ -101,7 +101,7 @@ export default function Hero() {
               variants={fadeUpVariants}
               className="text-base sm:text-lg max-w-xl leading-relaxed font-sans text-white/80"
             >
-              Homes & Land Goa, Property Buying and Selling Support Across Goa
+              Homes & Land Goa, Buying, Selling and Renting Support Across Goa
             </motion.p>
 
             <motion.div
@@ -109,9 +109,9 @@ export default function Hero() {
               className="text-base sm:text-lg max-w-3xl leading-relaxed font-sans text-white/80"
             >
 
-              <p> Homes & Land Goa helps you buy, sell, or rent property across Goa. As real estate agents and property dealers based here,
-                we shortlist properties that actually match your budget and location, arrange viewings, and support you through the paperwork.
-                Whether you're looking at a villa, an apartment, or a plot, we help you move forward with clarity.</p>
+              <p>Homes & Land Goa, trusted real estate agents in Goa, helps you buy, sell, or rent residential and commercial property.
+                We shortlist options that match your budget and location, arrange viewings, and support you through the paperwork.
+                From flats, apartments, villas, builder floors, and plots to shops, offices, and showrooms, we help you move forward with clarity.</p>
 
             </motion.div>
 

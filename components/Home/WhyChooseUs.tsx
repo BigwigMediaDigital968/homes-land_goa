@@ -11,25 +11,25 @@ const features = [
     icon: MapPin,
     title: "Expert Guidance",
     description:
-      "Our team's experience in the Goa market helps make your buying or selling process smoother.",
+      "Over 12 years as real estate agents in Goa have helped us make your decision easier.",
   },
   {
     icon: User,
-    title: "Personalized Service",
+    title: "Personalised Service",
     description:
-      "We adjust our approach to your specific requirements rather than offering a generic process.",
+      "We shape our approach around your requirements, not a fixed script.",
   },
   {
     icon: ClipboardList,
     title: "Transparent Process",
     description:
-      "You're kept informed at each stage, with no unnecessary back and forth.",
+      "You stay informed at each stage, including any concerns we notice.",
   },
   {
     icon: Handshake,
     title: "Responsive Support",
     description:
-      "Our team stays reachable through calls, WhatsApp, and email during your transaction.",
+      "Reach our team by call, WhatsApp or email during your transaction.",
   },
 ];
 
@@ -74,7 +74,7 @@ export default function WhyChooseUs() {
           variants={fadeUpVariants}
           className="font-serif text-4xl sm:text-5xl font-light text-fg tracking-tight mb-16"
         >
-          What You Can <span className="italic text-rosegold-500">Expect</span> Working With Us
+          What You Can <span className="italic text-rosegold-500">Expect</span> When Working With Us
         </motion.h2>
 
         {/* Features Grid */}

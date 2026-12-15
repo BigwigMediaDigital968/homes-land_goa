@@ -14,11 +14,11 @@ const services = [
     romanNumeral: "I",
     headline: "Find the Right Property to Buy",
     description:
-      "We help you shortlist and view properties that match your requirement, and guide you through valuation, verification, and closing.",
+      "We help you shortlist and view homes and business spaces that match your needs, and guide you through valuation, checks, and closing.",
     features: [
-      "Curated property listings",
+      "Flats, apartments, villas, plots and builder floors",
+      "Shops, offices and showrooms",
       "Property viewings and site visits",
-      "Valuation and basic due diligence",
       "Title verification support",
       "Support after the purchase",
     ],
@@ -33,7 +33,7 @@ const services = [
     romanNumeral: "II",
     headline: "Get the Right Value for Your Property",
     description:
-      "We help you price your property realistically, market it to genuine buyers, and manage the negotiation and paperwork.",
+      "A good property dealer in Goa starts with a realistic price. We then market your property to genuine buyers and manage negotiation and paperwork.",
     features: [
       "Property valuation",
       "Photography and listing preparation",
@@ -52,9 +52,9 @@ const services = [
     romanNumeral: "III",
     headline: "Find a Property to Rent in Goa",
     description:
-      "Looking for a short-term stay or a long-term rental in Goa? We help match your requirements with available rental listings across the region.",
+      "Need a home, shop, or office on rent or lease? We match your requirements with available short-term and long-term listings across Goa.",
     features: [
-      "Short-term and long-term rental listings",
+      "Residential and commercial rentals",
       "Verified landlords and property details",
       "Support with rental agreements",
     ],

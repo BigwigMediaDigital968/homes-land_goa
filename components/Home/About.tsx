@@ -137,7 +137,7 @@ export default function About() {
               variants={fadeUpVariants}
             >
               Real Estate Agents <span className="italic text-rosegold-500 font-medium font-display">Working</span> <br />
-              Across Goa for Over a Decades.
+              Across Goa for Over a Decade
             </motion.h2>
 
             {/* Horizontal gold accent break */}
@@ -151,7 +151,7 @@ export default function About() {
               className="font-sans text-fg-muted text-sm md:text-base font-light leading-relaxed max-w-2xl"
               variants={fadeUpVariants}
             >
-              For over 12 years, Homes & Land Goa has worked as real estate agents and property dealers in Goa, helping buyers find the right property and helping owners sell theirs. We work directly with clients rather than through layers of middlemen, so communication stays clear from the first enquiry to the final paperwork.
+              For over 12 years, Homes & Land Goa has helped buyers find the right property and owners sell theirs. As a property dealer in Goa, we work directly with clients, so communication stays clear from the first enquiry to the final paperwork.
             </motion.p>
 
             {/* Luxury Micro-Pillars Grid */}
@@ -161,9 +161,9 @@ export default function About() {
             >
               {[
                 { icon: Compass, title: "Verified Listings", desc: "We check basic property details before a listing reaches you." },
-                { icon: Award, title: "Direct Communication", desc: "One point of contact through your buying or selling process." },
+                { icon: Award, title: "Direct Communication", desc: "One point of contact through your buying, selling or renting process." },
                 { icon: ShieldCheck, title: "Documentation Support", desc: "Guidance through the paperwork involved in a transaction." },
-                { icon: Map, title: "Local Market Knowledge", desc: "Familiarity with North and South Goa's different micro markets." },
+                { icon: Map, title: "Local Market Knowledge", desc: "Familiarity with the different micro markets of North and South Goa." },
               ].map((item, idx) => {
                 const Icon = item.icon;
                 return (

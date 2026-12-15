@@ -12,14 +12,28 @@ import CallToAction from "../../components/Home/CallToAction";
 import UpcomingProjectsPreview from "../../components/Home/UpcomingProjectsPreview";
 import AreasWeCover from "../../components/Home/AreasWeCover";
 import HowItWorks from "../../components/Home/HowItWorks";
+import PropertyTypes from "../../components/Home/PropertyTypes";
 import FAQ from "../../components/ui/FAQ";
 import { getProperties } from "@/lib/properties";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const TITLE =
-  "Real Estate in Goa | Buy, Sell & Rent | Homes & Land Goa";
+const TITLE = "Real Estate Agents in Goa | Homes & Land Goa";
 const DESCRIPTION =
-  "Homes & Land Goa, trusted real estate agents in Goa helping you buy, sell or rent property across North and South Goa. Explore listings or talk to our team today.";
+  "Looking for real estate agents in Goa? Homes & Land Goa is a property dealer with 12+ years' experience. Talk to our team today.";
+const KEYWORDS = [
+  "real estate agents in Goa",
+  "property dealer in Goa",
+  "real estate company in Goa",
+  "real estate brokers in North Goa",
+  "real estate brokers in South Goa",
+  "property for sale in Goa",
+  "property for rent in Goa",
+  "flats for sale in Goa",
+  "villas for sale in Goa",
+  "plots for sale in Goa",
+  "shops and offices in Goa",
+  "Homes & Land Goa",
+];
 const OG_ALT = "Luxury villa in Goa listed by Homes & Land Goa";
 // Stable file in /public, not a hashed _next/static asset
 const OG_IMAGE = `${SITE_URL}/sell-img.jpg`;
@@ -27,6 +41,7 @@ const OG_IMAGE = `${SITE_URL}/sell-img.jpg`;
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  keywords: KEYWORDS,
   alternates: { canonical: SITE_URL },
   openGraph: {
     type: "website",
@@ -52,59 +67,58 @@ export const metadata: Metadata = {
   },
 };
 
+// Rendered in the FAQ accordion and in the FAQPage schema, so the two stay in sync
+const homeFaqs = [
+  {
+    question: "Which is the best place to buy property in Goa?",
+    answer:
+      "It depends on your goal. Porvorim, Siolim and Dona Paula suit rental income, Assagao and Anjuna suit lifestyle and appreciation, and Pernem and Nuvem suit lower budgets. Tell us your budget and purpose and we will shortlist areas.",
+  },
+  {
+    question: "Is it safe to buy property in Goa?",
+    answer:
+      "Yes, if you do the checks first: verify the title, confirm RERA registration for projects, review approvals and use a property lawyer. Most problems come from skipping those steps, not from the market itself.",
+  },
+  {
+    question: "Can I claim for defects after I move in?",
+    answer:
+      "Structural or workmanship defects reported within five years of possession must be fixed by the promoter within 30 days at no charge. Otherwise, you may be entitled to compensation.",
+  },
+  {
+    question: "Should I buy a ready-to-move or under-construction property?",
+    answer:
+      "Ready-to-move lets you inspect what you buy and move in sooner. Under-construction is often cheaper and offers payment plans, but carries delay risk, so check RERA registration and the approvals.",
+  },
+  {
+    question: "Can someone from another state buy property in Goa?",
+    answer:
+      "Indian citizens can generally buy residential property in Goa. Agricultural land and some zones have extra rules, so get legal advice before paying an advance.",
+  },
+  {
+    question: "Can I buy a property near the beach?",
+    answer:
+      "Yes, but coastal regulation rules can restrict building near the shore. Have the coastal zone status and approvals verified before you commit.",
+  },
+  {
+    question: "Does RERA cover rental agreements?",
+    answer:
+      "Leave and licence deals and leases of up to five years aren't covered, while long-term leases are. We help with the agreement, tenant verification and society NOC, and a lawyer should review it.",
+  },
+  {
+    question: "Can I get a home loan for a property in Goa?",
+    answer:
+      "Most banks finance Goa properties, but they check title and approvals first. A clean title and the correct documents speed up approval, and our team can help you prepare them.",
+  },
+];
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What legal due diligence is performed for properties in North Goa?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "We review basic property documentation before a listing is shared, and recommend involving a property lawyer for a full legal review before you close a transaction.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How does the purchase process work for NRIs and foreign citizens?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "We can guide you through our general search and viewing process. For eligibility and regulatory questions specific to NRIs or foreign nationals, we recommend confirming details with a property lawyer.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can you assist with restoring or preserving Portuguese heritage bungalows?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "If you are specifically looking for a heritage property, let us know and we will try to match you with relevant listings and connect you with professionals who specialize in restoration.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What are the current trends in micro markets like Assagao and Aldona?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Demand and pricing vary by area and season. Our team can walk you through what we are currently seeing in the specific location you are interested in.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you help with renting property in Goa, not just buying and selling?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, we also assist with short-term and long-term rentals across Goa.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do I get in touch with Homes & Land Goa?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "You can call or WhatsApp us at +91 96238 58108, email info@homesandlandgoa.com, or visit us at Casa Lotus, Porba Vaddo, Calangute.",
-      },
-    },
-  ],
+  mainEntity: homeFaqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
 };
 
 const organizationSchema = {
@@ -241,6 +255,7 @@ async function Landing() {
       {/* <HeroSection/> */}
       <About />
       <Services />
+      <PropertyTypes />
       <WhyChooseUs />
       <FeaturedProperties
         properties={(properties ?? []).slice(0, FEATURED_COUNT)}
@@ -252,7 +267,7 @@ async function Landing() {
       <HowItWorks />
       {/* <Blogs /> */}
       <div className="-mt-12">
-        <FAQ />
+        <FAQ faqs={homeFaqs} />
       </div>
       {/* 
       <PopularResidences />

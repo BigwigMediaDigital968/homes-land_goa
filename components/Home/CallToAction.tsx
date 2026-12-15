@@ -31,7 +31,7 @@ export default function CallToAction({
       <span className="italic text-fg font-serif font-normal"> Your Property Search? </span>
     </>
   ),
-  description = "Tell us what you're looking for, and we'll help you take the next step, whether that's buying, selling, or renting a property in Goa.",
+  description = "Tell us what you need, and our real estate agents in Goa will help you take the next step, whether you are buying, selling, or renting.",
   primaryCta = { label: "Explore Properties", href: "/buy" },
   secondaryCta = { label: "Contact Advisory", href: `tel:${BUSINESS.telephone}`, showPhoneIcon: true },
 }: CallToActionProps) {
