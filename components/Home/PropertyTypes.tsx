@@ -2,48 +2,41 @@
 
 import { motion, useInView, Variants } from "framer-motion";
 import { useRef } from "react";
-import {
-  Building2,
-  Home,
-  Landmark,
-  LandPlot,
-  Store,
-  HardHat,
-  ArrowUpRight,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { SectionEyebrow } from "../ui/SectionEyebrow";
 
 const types = [
   {
-    icon: Building2,
+    image: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&q=80",
     title: "Flats & Apartments",
     description: "From compact studios to sea-view penthouses.",
   },
   {
-    icon: Home,
+    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80",
     title: "Villas & Independent Houses",
     description: "Gated villas, pool villas and standalone homes.",
   },
   {
-    icon: Landmark,
+    image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800&q=80",
     title: "Goan Portuguese Houses",
     description:
       "Heritage homes with character, for buyers who value tradition. We help you find and assess them.",
   },
   {
-    icon: LandPlot,
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80",
     title: "Plots & Land",
     description:
       "Residential and commercial plots, with title and zoning checks.",
   },
   {
-    icon: Store,
+    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
     title: "Shops, Offices & Showrooms",
     description: "Commercial space for sale or on rent.",
   },
   {
-    icon: HardHat,
+    image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80",
     title: "New Projects",
     description: "Upcoming and pre-launch residential developments.",
   },
@@ -96,26 +89,43 @@ export default function PropertyTypes() {
         </motion.h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-left mb-14">
-          {types.map((type) => {
-            const Icon = type.icon;
-            return (
-              <motion.div
-                key={type.title}
-                variants={fadeUpVariants}
-                className="group p-8 border border-rosegold-700/30 bg-black-900 hover:border-primary/60 transition-colors duration-500 space-y-4"
-              >
-                <div className="w-12 h-12 flex items-center justify-center border border-rosegold-700/40 text-primary group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-all duration-500">
-                  <Icon size={22} strokeWidth={1.5} />
-                </div>
-                <h3 className="font-sans text-sm uppercase tracking-[0.15em] text-fg font-bold">
+          {types.map((type, idx) => (
+            <motion.div
+              key={type.title}
+              variants={fadeUpVariants}
+              className="group relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] overflow-hidden bg-black-900"
+            >
+              <Image
+                src={type.image}
+                alt={`${type.title} in Goa`}
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                className="object-cover transition-transform duration-[1.4s] ease-[0.16,1,0.3,1] group-hover:scale-110"
+              />
+
+              {/* Bottom-weighted wash keeps the text readable on any photo; deepens on hover */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black-950 via-black-950/60 to-black-950/5 group-hover:via-black-950/75 transition-colors duration-700 pointer-events-none" />
+
+              {/* Inner frame that lights up rose gold on hover */}
+              <div className="absolute inset-3 border border-white/15 group-hover:border-primary/50 transition-colors duration-700 pointer-events-none" />
+
+              {/* Index tag */}
+              <span className="absolute top-7 left-7 font-serif text-lg italic text-primary">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+
+              {/* Content */}
+              <div className="absolute inset-x-0 bottom-0 p-7 md:p-8">
+                <h3 className="font-serif text-2xl md:text-3xl font-light text-fg leading-tight transition-transform duration-700 group-hover:-translate-y-1">
                   {type.title}
                 </h3>
-                <p className="font-sans text-sm text-fg-muted leading-relaxed">
+                <span className="block h-px w-10 bg-primary my-4 transition-all duration-700 group-hover:w-20" />
+                <p className="font-sans text-sm text-white/80 leading-relaxed max-w-xs">
                   {type.description}
                 </p>
-              </motion.div>
-            );
-          })}
+              </div>
+            </motion.div>
+          ))}
         </div>
 
         <motion.div variants={fadeUpVariants}>
