@@ -296,3 +296,19 @@ input[type="number"] {
   -ms-overflow-style: none; /* IE and Edge */
   scrollbar-width: none; /* Firefox */
 }
+
+/* Hero entrance: transform only, never opacity, so the LCP text is visible
+   in the first paint and LCP is not delayed by the animation. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(20px);
+  }
+}
+.hero-rise {
+  animation: hero-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
+  }
+}

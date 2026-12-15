@@ -101,11 +101,11 @@ export default function About() {
               transition={{ delay: 0.5, ...transitionConfig }}
               className="absolute -bottom-6 -right-4 md:-right-8 p-6 bg-black-950 border border-rosegold-700 shadow-xl z-20 w-[180px] text-center"
             >
-              <h3
+              <p
                 className="text-4xl font-light text-primary mb-1 font-display"
               >
                 12+
-              </h3>
+              </p>
               <p
                 className="font-sans text-[9px] uppercase tracking-[0.18em] text-primary leading-snug font-bold"
               >
@@ -170,9 +170,9 @@ export default function About() {
                   <div key={idx} className="space-y-1 group">
                     <div className="flex items-center gap-2">
                       <Icon className="w-4 h-4 text-primary stroke-[1.5]" />
-                      <h4 className="font-sans text-[10px] uppercase tracking-[0.15em] text-fg font-bold">
+                      <h3 className="font-sans text-[10px] uppercase tracking-[0.15em] text-fg font-bold">
                         {item.title}
-                      </h4>
+                      </h3>
                     </div>
                     <p className="font-sans text-xs text-fg-muted leading-normal font-light">
                       {item.desc}
