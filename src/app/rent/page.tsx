@@ -3,12 +3,13 @@ import banner from "../../../assets/rent-banner.jpg";
 import PageHero from "../../../components/ui/PageHero";
 import PropertyListings from "../../../components/listings/PropertyListings";
 import JsonLd from "../../../components/ui/JsonLd";
-import RentTrust from "../../../components/rent/RentTrust";
 import RentPropertyTypes from "../../../components/rent/RentPropertyTypes";
+import RentLifestyle from "../../../components/rent/RentLifestyle";
+import RentAbout from "../../../components/rent/RentAbout";
+import RentLocations from "../../../components/rent/RentLocations";
 import RentWhyChooseUs from "../../../components/rent/RentWhyChooseUs";
-import RentProcess from "../../../components/rent/RentProcess";
+import RentCta from "../../../components/rent/RentCta";
 import { rentFaqs } from "../../../components/rent/rentFaqs";
-import CallToAction from "../../../components/Home/CallToAction";
 import Testimonials from "../../../components/Home/Testimonials";
 import FAQ from "../../../components/ui/FAQ";
 import { getProperties } from "@/lib/properties";
@@ -17,7 +18,7 @@ import {
   listingPageSchema,
   realEstateAgentSchema,
 } from "@/lib/schema";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { BUSINESS, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const TITLE =
   "Property for Rent in Goa | Homes & Land Goa";
@@ -79,81 +80,64 @@ export default async function RentPage() {
 
       {/* 1. HERO */}
       <PageHero
-        eyebrow="Rent Property in Goa"
-        title={
-          <>
-            Find Property for Rent in Goa,{" "}
-            <span className="font-normal italic text-primary">
-              With People Who Know the Market
-            </span>
-          </>
-        }
-        subtitle="Homes & Land Goa, Rental Support Across Goa"
-        description="Homes & Land Goa helps you find property for rent in Goa, whether you need a short holiday stay or a long-term home. As local agents based in Calangute, we match rental listings to your budget and locality, arrange viewings, and support you through the rental agreement. Whether you're looking at an apartment, a villa, or a house, we help you move in with clarity."
+        title="Rent Property in Goa: Apartments, Villas and Houses for Every Need"
+        description="Whether you want a flat near the beach, a villa for a longer stay or a house close to work, Homes & Land Goa helps you find a suitable rental. Browse available properties, compare locations and tell us what you need. Our team will help you with details and site visits."
+        primaryCta={{ label: "Call Us", href: BUSINESS.telephoneHref }}
+        secondaryCta={{ label: "Enquiry Form", href: "/contacts" }}
         breadcrumbs={[{ label: "Rent" }]}
         path="/rent"
         image={{ src: banner, alt: HERO_ALT }}
       />
 
-{/* 5. FEATURED RENTALS (live listings + type filter) */}
+      {/* 2 + 4. SEARCH AND LISTINGS (live listings + filters) */}
       <PropertyListings
         initialProperties={properties ?? []}
         fetchFailed={properties === null}
         purpose="rent"
         basePath="/rent"
         listingLabel="for rent"
+        discovery={{
+          heading: "Search Property for Rent in Goa by Location, Budget and Type",
+        }}
         listings={{
           eyebrow: "Current Listings",
-          heading: "Featured Rentals in Goa",
+          heading: "Available property for rent in Goa",
         }}
         noListings={{
           heading: "No Rentals Listed Right Now",
           text: "Tell us what you're looking for, and our team will share suitable rental options.",
         }}
       />
-      
-      {/* 2. TRUST BAR / EXPERIENCE */}
-      <RentTrust />
 
-      {/* 3. RENTAL PROPERTY TYPES */}
+      {/* 3. PROPERTY TYPES */}
       <RentPropertyTypes />
 
-      {/* 4. WHY CHOOSE US */}
+      {/* 5. LIFESTYLE */}
+      <RentLifestyle />
+
+      {/* 6. ABOUT */}
+      <RentAbout />
+
+      {/* 7. POPULAR PLACES */}
+      <RentLocations />
+
+      {/* 8. WHY RENT */}
       <RentWhyChooseUs />
 
-      
-
-      {/* 8. FINAL CTA BANNER (shared with Home) */}
-      <CallToAction
-        eyebrow={null}
-        title={
-          <>
-            Ready to Rent{" "}
-            <br />
-            <span className="font-serif font-normal italic text-fg">
-              a Property in Goa?
-            </span>
-          </>
-        }
-        description="Tell us what you're looking for, and we'll help you take the next step, whether that's a short holiday rental or a long-term home in Goa."
-        primaryCta={{ label: "Browse Rentals", href: "#listings" }}
-        secondaryCta={{ label: "Contact Us", href: "/contacts" }}
+      {/* 9. TESTIMONIALS: the PDF gives only the heading, so the reviews stay as they are */}
+      <Testimonials
+        title="What Our Clients Say About Finding Rental Properties in Goa"
       />
 
-      {/* 9. TESTIMONIALS — same set as Home for now. Once renter-specific
-          reviews exist, pass them via `testimonials` and use the
-          "What Our Renters Say" heading. */}
-      <Testimonials />
-
-      {/* 10. HOW RENTING WORKS */}
-      <RentProcess />
-
-      {/* 12. FAQ (shared with Home) */}
+      {/* 10. FAQ */}
       <FAQ
         faqs={rentFaqs}
         subtitle="Renter Questions"
-        title="Frequently Asked Questions"
+        title="Frequently Asked Questions About Renting Property in Goa"
       />
+
+      {/* 11. FINAL CTA */}
+      <RentCta />
     </main>
   );
 }

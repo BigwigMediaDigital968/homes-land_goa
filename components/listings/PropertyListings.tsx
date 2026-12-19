@@ -48,7 +48,7 @@ interface PropertyListingsProps {
   /** Adds a location dropdown when provided (first entry = "All Locations"). */
   locations?: string[];
   /** Optional intro block above the filters (Buy uses one, Rent doesn't). */
-  discovery?: Required<SectionCopy>;
+  discovery?: Omit<SectionCopy, "eyebrow"> & { eyebrow?: string };
   listings: SectionCopy;
   /** Shown when the site has no properties for this purpose at all. */
   noListings?: { heading: string; text: string };
@@ -275,16 +275,20 @@ export default function PropertyListings({
         >
           <div className="mx-auto w-full max-w-7xl px-4">
             <div className="max-w-3xl">
-              <SectionEyebrow>{discovery.eyebrow}</SectionEyebrow>
+              {discovery.eyebrow && (
+                <SectionEyebrow>{discovery.eyebrow}</SectionEyebrow>
+              )}
               <h2
                 id="browse-heading"
                 className="mt-3 font-serif text-3xl font-light leading-tight text-fg md:text-4xl"
               >
                 {discovery.heading}
               </h2>
-              <p className="mt-4 font-sans text-base leading-relaxed text-white/80 md:text-lg">
-                {discovery.paragraph}
-              </p>
+              {discovery.paragraph && (
+                <p className="mt-4 font-sans text-base leading-relaxed text-white/80 md:text-lg">
+                  {discovery.paragraph}
+                </p>
+              )}
             </div>
 
             <div className="mt-8">{filterBar}</div>

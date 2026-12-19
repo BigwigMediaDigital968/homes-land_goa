@@ -1,3 +1,4 @@
+import { BUSINESS } from "@/lib/site";
 import ButtonLink from "../ui/ButtonLink";
 import SectionHeading from "../ui/SectionHeading";
 
@@ -13,19 +14,19 @@ export default function BuyCta() {
       />
 
       <div className="relative mx-auto w-full max-w-3xl px-4 text-center">
-        <SectionHeading eyebrow="Next Step" id="buy-cta-heading" align="center">
-          Ready to Buy Property in Goa?
+        <SectionHeading id="buy-cta-heading" align="center">
+          Find Your Place in Goa
         </SectionHeading>
         <p className="mt-4 font-sans text-base leading-relaxed text-white/80 md:text-lg">
-          Browse property for sale in Goa above, or get in touch and tell us
-          what you are looking for. We will help you find the right villa,
-          apartment or plot to buy in Goa.
+          The right property in Goa starts with the right questions. If you are
+          ready to buy property in Goa, speak with Homes and Land Goa. We will
+          help you shortlist, visit and verify before you decide.
         </p>
 
         <div className="mt-8 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center">
-          <ButtonLink href="/contacts">Enquire Now</ButtonLink>
-          <ButtonLink href="#listings" variant="outline">
-            Explore Properties
+          <ButtonLink href={BUSINESS.telephoneHref}>Call Us</ButtonLink>
+          <ButtonLink href="/contacts" variant="outline">
+            Enquiry Form
           </ButtonLink>
         </div>
       </div>

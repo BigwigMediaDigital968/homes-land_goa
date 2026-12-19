@@ -1,22 +1,20 @@
-import { TreePalm, Waves } from "lucide-react";
 import SectionHeading from "../ui/SectionHeading";
 
-/**
- * Deliberately region-level only: no micro-locations (Assagao, Candolim…)
- * until they can be backed by real, location-tagged inventory.
- */
 const regions = [
   {
-    heading: "Buying Property in North Goa",
+    heading: "North Goa",
     description:
-      "North Goa tends to suit buyers who want proximity to beaches, cafes and a more active social scene, and is popular for holiday homes and short-term rental potential.",
-    Icon: Waves,
+      "Assagao is known for its villas, leafy lanes and cafes. Parra offers green surroundings with easy access to Mapusa. Verla suits buyers who prefer a calm village setting. Siolim combines village life with river and beach access. Candolim, Calangute and Baga attract buyers interested in holiday homes, hospitality and commercial opportunities.",
   },
   {
-    heading: "Buying Property in South Goa",
+    heading: "Central Goa",
     description:
-      "South Goa tends to suit buyers looking for a quieter, more residential setting, often at a different price point and pace of life.",
-    Icon: TreePalm,
+      "Bambolim offers convenient access to Panaji and Goa Medical College, making it a practical choice for families, professionals and plot buyers.",
+  },
+  {
+    heading: "South Goa",
+    description:
+      "Benaulim offers a relaxed coastal lifestyle close to the beach and within easy reach of Margao.",
   },
 ];
 
@@ -24,25 +22,27 @@ export default function BuyLocations() {
   return (
     <section
       aria-labelledby="locations-heading"
-      className="border-t border-border bg-bg py-14 md:py-20"
+      className="border-t border-border bg-black-900 py-14 md:py-20"
     >
       <div className="mx-auto w-full max-w-7xl px-4">
-        <SectionHeading eyebrow="Where to Buy" id="locations-heading">
-          Find the Right Location in Goa
-        </SectionHeading>
+        <div className="max-w-3xl">
+          <SectionHeading id="locations-heading">
+            Popular Places to Buy
+          </SectionHeading>
+          <p className="mt-4 font-sans text-base leading-relaxed text-white/80 md:text-lg">
+            Location shapes price, lifestyle and resale appeal. Start with these
+            areas when you search for property for sale in Goa, then visit at
+            different times of day to check traffic, water supply and noise.
+          </p>
+        </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {regions.map(({ heading, description, Icon }) => (
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {regions.map(({ heading, description }) => (
             <article
               key={heading}
               className="border border-border bg-surface p-6 sm:p-8"
             >
-              <Icon
-                aria-hidden
-                strokeWidth={1.25}
-                className="h-10 w-10 text-primary"
-              />
-              <h3 className="mt-5 font-serif text-2xl font-normal leading-snug text-fg">
+              <h3 className="font-serif text-2xl font-normal leading-snug text-fg">
                 {heading}
               </h3>
               <p className="mt-3 font-sans text-base leading-relaxed text-white/80">
@@ -51,13 +51,6 @@ export default function BuyLocations() {
             </article>
           ))}
         </div>
-
-        <p className="mt-8 max-w-3xl font-sans text-base leading-relaxed text-white/80 md:text-lg">
-          Beyond North versus South, think about your daily commute needs,
-          proximity to the coast, the type of property you want, your budget,
-          and whether you are buying for personal use or as an investment
-          property in Goa.
-        </p>
       </div>
     </section>
   );

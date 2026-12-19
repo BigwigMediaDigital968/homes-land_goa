@@ -12,6 +12,56 @@ interface FAQClientProps {
   faqs: FAQ[];
 }
 
+/** Renders **bold**, as inline text. */
+const Inline = ({ text }: { text: string }) => (
+  <>
+    {text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+      i % 2 ? (
+        <strong key={i} className="font-semibold text-white">
+          {part}
+        </strong>
+      ) : (
+        part
+      ),
+    )}
+  </>
+);
+
+/**
+ * Keeps the answer's document layout: blank-line separated paragraphs, and
+ * lines starting with "- " as bullet lists.
+ */
+const Answer = ({ text }: { text: string }) => {
+  const blocks = text.split(/\n{2,}/).map((block) => block.split("\n"));
+
+  return (
+    <div className="mt-4 space-y-3 border-t border-white/10 pt-4 text-base leading-relaxed text-white/80">
+      {blocks.map((lines, i) => {
+        const items = lines.filter((l) => l.startsWith("- "));
+        const intro = lines.filter((l) => !l.startsWith("- "));
+        return (
+          <div key={i} className="space-y-2">
+            {intro.map((line, j) => (
+              <p key={j}>
+                <Inline text={line} />
+              </p>
+            ))}
+            {items.length > 0 && (
+              <ul className="list-disc space-y-1.5 pl-6 marker:text-[var(--primary-color)]">
+                {items.map((item, j) => (
+                  <li key={j}>
+                    <Inline text={item.slice(2)} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 const FAQClient = ({ faqs }: FAQClientProps) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -53,15 +103,15 @@ const FAQClient = ({ faqs }: FAQClientProps) => {
 
               <AnimatePresence>
                 {openIndex === index && (
-                  <motion.p
-                    className="mt-3 text-gray-600"
+                  <motion.div
+                    className="overflow-hidden"
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
                     transition={{ duration: 0.4 }}
                   >
-                    {faq.answer}
-                  </motion.p>
+                    <Answer text={faq.answer} />
+                  </motion.div>
                 )}
               </AnimatePresence>
             </motion.div>

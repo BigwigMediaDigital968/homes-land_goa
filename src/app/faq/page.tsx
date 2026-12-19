@@ -52,29 +52,89 @@ export const metadata: Metadata = {
 
 const faqs: FAQ[] = [
   {
-    question: "What services does Homes & Land Goa provide?",
+    question: "Who is Homes and Land Goa?",
     answer:
-      "We specialize in buying, selling, and renting premium properties in Goa, with personalized consultation and end-to-end support.",
+      "We are a Goa-based real estate service helping people buy, sell, and rent flats, villas, plots, and land.",
   },
   {
-    question: "Do you assist NRI clients?",
+    question: "Do you help NRIs and overseas buyers?",
     answer:
-      "Yes, we regularly work with NRI clients and provide complete assistance with legal paperwork, compliance, and property management.",
+      "Yes. We can guide NRIs and OCIs through eligible property types, power of attorney, payments, and registration.",
   },
   {
-    question: "Can you help with luxury villa investments?",
+    question: "Can you help me sell my property?",
     answer:
-      "Absolutely! We have curated luxury villas and premium properties in Goa with high ROI potential.",
+      "Yes. We value your property, list it, handle enquiries and site visits, and support the paperwork through to registration.",
   },
   {
-    question: "Do you charge brokerage fees?",
+    question: "How do I book a visit or contact you?",
     answer:
-      "Our fee structure is transparent, and we ensure you are informed upfront. No hidden charges.",
+      "Call, WhatsApp or fill in the enquiry form on our website.",
   },
   {
-    question: "How do I schedule a property visit?",
+    question: "Which is the best place to buy property in Goa?",
     answer:
-      "You can contact us directly via phone, email, or the enquiry form, and our team will schedule a site visit at your convenience.",
+      "It depends on your goal:\n- **Living:** Porvorim, Panaji, Mapusa\n- **Holiday home or rental income:** Assagao, Siolim, Anjuna, Morjim, Candolim\n- **Budget:** Bicholim, Margao, Ponda\n- **Quiet South Goa:** Dabolim, Margao, Sancoale",
+  },
+  {
+    question: "Is it worth buying property in Goa?",
+    answer:
+      "Yes, for long-term holding or personal use. Demand is steady, but rental yields are modest (about 3.6% in North Goa), and price trends differ by source. Always get a legal title check.",
+  },
+  {
+    question: "How much does a 2 BHK cost in Goa?",
+    answer:
+      "Most 2 BHKs cost ₹80 lakh to ₹1.5 Cr. Budget areas like Bicholim start near ₹46 lakh. Premium spots like Verem can reach ₹2.5 Cr.",
+  },
+  {
+    question: "Can anyone buy property in Goa?",
+    answer:
+      "Mostly yes. Any Indian citizen can buy a flat, villa, or converted plot. Agricultural land is restricted for non-agriculturists. NRIs and OCIs cannot buy agricultural land, plantations or farmhouses. Foreign nationals (non-OCI) generally cannot buy, except by inheritance.",
+  },
+  {
+    question: "What is the fastest way to sell a property?",
+    answer:
+      "Price it to match recent local sales, keep the documents ready, and list it widely. Target buyers with loan approval or cash, and stay open to a small discount for a quick close.",
+  },
+  {
+    question: "What documents are required for the sale of a property in Goa?",
+    answer:
+      "- Sale deed and earlier title deeds\n- Form I & XIV and survey plan\n- Sanad (for converted land)\n- Encumbrance certificate\n- Approved plans and completion certificate\n- House tax and utility bills\n- Society or builder NOC (for flats)\n- PAN and ID of buyer and seller\n- Loan closure letter, if mortgaged\n\nExact requirements vary, so confirm with a local advocate.",
+  },
+  {
+    question: "How to sell a property easily?",
+    answer:
+      "Clear any title issues or loans first. Hire an advocate for the agreement, agree the dealer's commission in writing, accept bank payments only, and register the deed promptly.",
+  },
+  {
+    question: "Can an NRI buy property in Goa?",
+    answer:
+      "Yes, for flats, villas, commercial property and converted plots, without RBI permission. A power of attorney executed abroad can be used if they cannot visit. Agricultural land is not allowed.",
+  },
+  {
+    question: "What is a sanad, and why does it matter?",
+    answer:
+      "A sanad is the permission that converts land to non-agricultural use. Check it before paying, because a villa on unconverted land may count as agricultural.",
+  },
+  {
+    question: "Are there coastal restrictions on buying land in Goa?",
+    answer:
+      "Yes. Coastal Regulation Zone rules apply within 500 m of the high-tide line and limit what you can build.",
+  },
+  {
+    question: "What are the stamp duty and registration charges in Goa?",
+    answer:
+      "They depend on property value and category, and rates change. Check the current schedule with the Goa Directorate of Registration before budgeting.",
+  },
+  {
+    question: "Is North Goa or South Goa better for investment?",
+    answer:
+      "North Goa has stronger tourist and holiday-home demand but costs more. South Goa is quieter and cheaper, with steadier local demand.",
+  },
+  {
+    question: "How long does it take to buy or sell a property in Goa?",
+    answer:
+      "A flat with a clear title can close in a few weeks. Land or villas needing conversion or approvals can take months.",
   },
 ];
 
@@ -94,7 +154,7 @@ export default function FAQPage() {
           name: faq.question,
           acceptedAnswer: {
             "@type": "Answer",
-            text: faq.answer,
+            text: faq.answer.replace(/\*\*/g, "").replace(/^- /gm, "• "),
           },
         })),
       },

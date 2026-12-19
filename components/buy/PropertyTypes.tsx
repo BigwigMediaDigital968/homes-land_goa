@@ -1,52 +1,50 @@
-import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Building2, LandPlot } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { SectionEyebrow } from "../ui/SectionEyebrow";
-import villaImage from "../../assets/feature-2024-06-15T115431.377.webp";
+import { ArrowUpRight } from "lucide-react";
+import SectionHeading from "../ui/SectionHeading";
 
 interface PropertyTypeItem {
   heading: string;
   description: string;
-  cta: string;
-  /** Lands on the listings with the matching filter applied. */
-  href: string;
-  /**
-   * Representative photo. When omitted, a placeholder tile is shown instead
-   * of a mismatched picture — add the image here once one is available.
-   */
-  image?: { src: StaticImageData | string; alt: string };
-  placeholderIcon: LucideIcon;
+  /** Lands on the listings with the matching type filter applied. */
+  type: string;
 }
 
 const propertyTypes: PropertyTypeItem[] = [
   {
-    heading: "Villas for Sale in Goa",
-    description:
-      "Villas for sale in Goa typically suit buyers who want more space, privacy and often a private pool or garden. They work well as a primary residence, a holiday home, or a long-term investment property in Goa.",
-    cta: "Explore Villas",
-    href: "/buy?type=villa#listings",
-    image: { src: villaImage, alt: "Villa for sale in Goa" },
-    placeholderIcon: Building2,
+    heading: "Apartment or Flat",
+    description: "Easy living for families and first-time buyers.",
+    type: "apartment",
   },
   {
-    heading: "Apartments for Sale in Goa",
-    description:
-      "Apartments for sale in Goa are a practical option for buyers who want lower maintenance, often within a gated or managed complex, and suit first-time buyers or those looking for a lock-and-leave holiday home.",
-    cta: "Explore Apartments",
-    href: "/buy?type=apartment#listings",
-    image: { src: "https://images.pexels.com/photos/27075286/pexels-photo-27075286.jpeg", alt: "Apartments for Sale in Goa" },
-
-    placeholderIcon: Building2,
+    heading: "Villa",
+    description: "More space and privacy for a main or holiday home.",
+    type: "villa",
   },
   {
-    heading: "Plots for Sale in Goa",
+    heading: "House",
+    description: "Independent living with room to make it your own.",
+    type: "house",
+  },
+  {
+    heading: "Residential and Commercial Plot",
     description:
-      "Plots for sale in Goa suit buyers who want to design and build a home to their own specifications, subject to local building and land-use approvals.",
-    cta: "Explore Plots",
-    href: "/buy?type=plot#listings",
-    image: { src: "https://images.pexels.com/photos/16408959/pexels-photo-16408959.jpeg", alt: "Plots for Sale in Goa" },
-    placeholderIcon: LandPlot,
+      "Land to build your home or start your next business project.",
+    type: "plot",
+  },
+  {
+    heading: "Office Space",
+    description: "A work base in a convenient location.",
+    type: "commercial",
+  },
+  {
+    heading: "Shop",
+    description: "Retail space for a new or growing business.",
+    type: "commercial",
+  },
+  {
+    heading: "Resort or Hotel",
+    description: "Hospitality property for owners and investors.",
+    type: "resort",
   },
 ];
 
@@ -58,66 +56,37 @@ export default function PropertyTypes() {
     >
       <div className="mx-auto w-full max-w-7xl px-4">
         <div className="max-w-3xl">
-          <SectionEyebrow>What You Can Buy</SectionEyebrow>
-          <h2
-            id="property-types-heading"
-            className="mt-3 font-serif text-3xl font-light leading-tight text-fg md:text-4xl"
-          >
-            Property Types Available in Goa
-          </h2>
+          <SectionHeading id="property-types-heading">
+            What Are You Looking For?
+          </SectionHeading>
+          <p className="mt-4 font-sans text-base leading-relaxed text-white/80 md:text-lg">
+            Choose a property type and tell us your budget and preferred
+            location.
+          </p>
         </div>
 
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
-          {propertyTypes.map(
-            ({ heading, description, cta, href, image, placeholderIcon: Icon }) => (
-              <li key={heading}>
-                <article className="group flex h-full flex-col overflow-hidden border border-border bg-surface transition-colors duration-300 hover:border-primary/60">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-elevated">
-                    {image ? (
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        fill
-
-                        unoptimized
-                        sizes="(min-width: 768px) 33vw, 100vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                    ) : (
-                      <div
-                        aria-hidden
-                        className="flex h-full items-center justify-center bg-gradient-to-br from-surface-elevated to-black-900"
-                      >
-                        <Icon
-                          strokeWidth={1}
-                          className="h-16 w-16 text-primary/60"
-                        />
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex flex-1   justify-between flex-col p-6">
-                    <div>
-                      <h3 className="font-serif text-2xl font-normal leading-snug text-fg">
-                        {heading}
-                      </h3>
-                      <p className="mt-3 font-sans text-sm leading-relaxed text-white/80 md:text-base">
-                        {description}
-                      </p>
-                    </div>
-
-                    <Link
-                      href={href}
-                      className="mt-4 inline-flex min-h-11 w-fit items-center gap-2 border-2 border-fg px-6 py-3 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-fg transition-colors duration-300 hover:border-primary hover:bg-primary hover:text-on-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                    >
-                      {cta}
-                      <ArrowUpRight aria-hidden className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </article>
-              </li>
-            )
-          )}
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {propertyTypes.map(({ heading, description, type }) => (
+            <li key={heading}>
+              <Link
+                href={`/buy?type=${type}#listings`}
+                className="group flex h-full flex-col justify-between border border-border bg-surface p-6 transition-colors duration-300 hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              >
+                <div>
+                  <h3 className="font-serif text-2xl font-normal leading-snug text-fg">
+                    {heading}
+                  </h3>
+                  <p className="mt-3 font-sans text-sm leading-relaxed text-white/80 md:text-base">
+                    {description}
+                  </p>
+                </div>
+                <ArrowUpRight
+                  aria-hidden
+                  className="mt-4 h-4 w-4 text-primary transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </Link>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

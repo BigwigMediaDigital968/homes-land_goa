@@ -1,33 +1,36 @@
-import ButtonLink from "../ui/ButtonLink";
+import Image from "next/image";
 import SectionHeading from "../ui/SectionHeading";
+import villaImage from "../../assets/luxury_and_rich_home_exterior_side_view.png";
 
-/**
- * Value points (shortlisting, viewings, documentation support…) are left out
- * until the team confirms which of them Homes & Land Goa actually provides.
- * No office photo yet either — add one beside the text when available.
- */
 export default function BuyWhyChooseUs() {
   return (
     <section
-      aria-labelledby="why-us-heading"
-      className="border-t border-border bg-black-900 py-14 md:py-20"
+      aria-labelledby="why-buy-heading"
+      className="border-t border-border bg-bg py-14 md:py-20"
     >
-      <div className="mx-auto w-full max-w-7xl px-4">
-        <div className="max-w-3xl">
-          <SectionHeading eyebrow="Why Choose Us" id="why-us-heading">
-            Why Choose Homes &amp; Land Goa to Buy Property in Goa
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-4 md:grid-cols-12 md:gap-12">
+        <div className="md:col-span-6">
+          <SectionHeading id="why-buy-heading">
+            Why Buy Property in Goa?
           </SectionHeading>
           <p className="mt-4 font-sans text-base leading-relaxed text-white/80 md:text-lg">
-            Homes &amp; Land Goa is based in Calangute and works directly with
-            buyers looking to purchase property in Goa. You can reach our team
-            by phone, email, or through this website to ask questions about any
-            listed property, request more information, or arrange a viewing.
+            Goa brings together beaches, green landscapes, a relaxed pace of
+            life and two airports, at Dabolim and Mopa. These strengths make
+            property in Goa appealing to families, retirees, remote
+            professionals and investors. Returns are never guaranteed, so judge
+            each property on its location, legal status, build quality and
+            realistic rental demand.
           </p>
-          <div className="mt-8">
-            <ButtonLink href="/about" variant="outline">
-              Learn More About Us
-            </ButtonLink>
-          </div>
+        </div>
+
+        <div className="relative aspect-[4/3] w-full overflow-hidden border border-border md:col-span-6">
+          <Image
+            src={villaImage}
+            alt="Modern villa with a pool at dusk in Goa"
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
         </div>
       </div>
     </section>

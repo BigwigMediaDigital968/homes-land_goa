@@ -1,7 +1,7 @@
 import { SectionEyebrow } from "./SectionEyebrow";
 
 interface SectionHeadingProps {
-  eyebrow: string;
+  eyebrow?: string;
   /** Matches the section's aria-labelledby. */
   id: string;
   children: React.ReactNode;
@@ -17,10 +17,10 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={align === "center" ? "text-center" : undefined}>
-      <SectionEyebrow>{eyebrow}</SectionEyebrow>
+      {eyebrow && <SectionEyebrow>{eyebrow}</SectionEyebrow>}
       <h2
         id={id}
-        className="mt-3 font-serif text-3xl font-light leading-tight text-fg md:text-4xl"
+        className={`${eyebrow ? "mt-3" : ""} font-serif text-3xl font-light leading-tight text-fg md:text-4xl`}
       >
         {children}
       </h2>

@@ -5,40 +5,43 @@
  */
 export const rentFaqs = [
   {
-    question: "What types of property are available for rent in Goa?",
+    question: "How can I find a property for rent in Goa?",
     answer:
-      "We list apartments, villas and houses for rent in Goa, which you can browse using the filters above.",
+      "Browse the listings on this page and filter by location, budget and property type. You can also contact our team with your requirements and we will help you shortlist suitable options.",
   },
   {
-    question:
-      "Do you help with short-term holiday rentals as well as long-term stays?",
+    question: "What is the average rent for a property in Goa?",
     answer:
-      "Yes, we assist with both short-term holiday rentals and long-term stays across Goa, depending on the property and owner's terms.",
+      "Rent varies widely depending on location, property type, size, furnishing and season. Check individual listings for current rent or contact us for guidance on your preferred area.",
+  },
+  {
+    question: "Which is the best area to rent a property in Goa?",
+    answer:
+      "It depends on your needs. Candolim and Calangute suit beach-focused living, Porvorim and Panjim suit professionals, and Margao and Colva are good options in the south.",
+  },
+  {
+    question: "Can I rent a fully furnished property in Goa?",
+    answer:
+      "Yes, furnished and semi-furnished rentals are available. Individual listings or our team can confirm what is included.",
+  },
+  {
+    question: "Are properties available for long-term rent in Goa?",
+    answer:
+      "Yes, many flats, houses and villas are available on a long-term basis. Rental terms are set by the owner, so confirm the details before finalising.",
+  },
+  {
+    question: "Is it better to rent a flat or a villa in Goa?",
+    answer:
+      "Flats are usually easier to maintain and often more budget-friendly. Villas offer more space and privacy, which suits families and longer stays.",
   },
   {
     question: "What should I check before renting a property in Goa?",
     answer:
-      "Locality, budget, furnishing status, lease duration, property condition and amenities are worth reviewing before you commit.",
+      "Check the condition of the property, water and power supply, internet availability, parking, nearby amenities and the rental terms. Visiting in person is strongly recommended.",
   },
   {
-    question: "What documents are needed to rent a property in Goa?",
+    question: "What documents are required to rent a property in Goa?",
     answer:
-      "Typically identity and address proof, along with a signed rental agreement covering rent, deposit and notice period.",
-  },
-  {
-    question: "Is a security deposit required to rent a property in Goa?",
-    answer:
-      "Most rentals require a security deposit, though the exact amount varies by owner and property. Check the specific listing or contact us for details.",
-  },
-  {
-    question:
-      "Do you help with buying or selling property in Goa, not just renting?",
-    answer:
-      "Yes, we also assist with buying and selling property across Goa.",
-  },
-  {
-    question: "How do I get in touch with Homes & Land Goa?",
-    answer:
-      "You can call or WhatsApp us at +91 96238 58108, email info@homesandlandgoa.com, or visit us at Casa Lotus, Porba Vaddo, Calangute.",
+      "Owners typically ask for identity and address proof, along with a rental agreement. Requirements can differ, so confirm the exact list with the owner or our team.",
   },
 ];

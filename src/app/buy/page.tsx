@@ -4,13 +4,10 @@ import ContactInfo from "../../../components/ContactInfo";
 import PageHero from "../../../components/ui/PageHero";
 import PropertyListings from "../../../components/listings/PropertyListings";
 import JsonLd from "../../../components/ui/JsonLd";
-import BuyExploreIntro from "../../../components/buy/BuyExploreIntro";
 import PropertyTypes from "../../../components/buy/PropertyTypes";
 import BuyLocations from "../../../components/buy/BuyLocations";
-import BuyerGuidance from "../../../components/buy/BuyerGuidance";
-import DueDiligence from "../../../components/buy/DueDiligence";
+import BuyAbout from "../../../components/buy/BuyAbout";
 import BuyWhyChooseUs from "../../../components/buy/BuyWhyChooseUs";
-import BuyProcess from "../../../components/buy/BuyProcess";
 import BuyCta from "../../../components/buy/BuyCta";
 import { buyFaqs } from "../../../components/buy/buyFaqs";
 import FAQ from "../../../components/ui/FAQ";
@@ -20,7 +17,7 @@ import {
   listingPageSchema,
   realEstateAgentSchema,
 } from "@/lib/schema";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { BUSINESS, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const TITLE =
   "Property for Sale in Goa: Villas & Flats | Homes & Land Goa";
@@ -93,9 +90,10 @@ export default async function BuyPage() {
       {/* 1. HERO */}
       <PageHero
         eyebrow="Buy Property in Goa"
-        title="Property for Sale in Goa"
-        subtitle="Villas, Apartments and Plots to Buy Across Goa"
-        description="Whether you are looking for a beachside villa, a city apartment or a plot to build on, explore property for sale in Goa and find a home that fits how you want to live. Filter by property type below, review listing details, and get in touch with our team whenever you want to arrange a viewing."
+        title="Property for Sale in Goa That Feels Like Home"
+        description="Find apartments, villas, houses and plots with Homes and Land Goa. Whether you are planning a family home, a holiday retreat or a long-term investment, we help you buy property in Goa with clear advice, local knowledge and support from the first site visit to registration."
+        primaryCta={{ label: "Call Us", href: BUSINESS.telephoneHref }}
+        secondaryCta={{ label: "Enquiry Form", href: "/contacts" }}
         breadcrumbs={[{ label: "Buy" }]}
         path="/buy"
         image={{ src: banner, alt: HERO_ALT }}
@@ -109,60 +107,45 @@ export default async function BuyPage() {
         basePath="/buy"
         listingLabel="for sale"
         locations={GOA_LOCATIONS}
-        discovery={{
-          eyebrow: "Browse by Type",
-          heading: "Browse Property for Sale in Goa",
-          paragraph:
-            "Use the filters below to browse property for sale in Goa by type. Choose Villa to see villas for sale in Goa, Apartment for apartments for sale in Goa, or Plot if you are looking for land to build your own home.",
-        }}
+        discovery={{ heading: "Browse by Type" }}
         listings={{
           eyebrow: "Current Listings",
           heading: "Available Properties in Goa",
           paragraph:
-            "Browse property for sale in Goa below. Each listing includes the details you need to shortlist and compare, and you can view full information or enquire directly from any card.",
+            "Explore a selection of property for sale in Goa. Availability and prices change often, so contact us for the latest details.",
         }}
       />
 
-      {/* 4. SEO INTRODUCTION */}
-      <BuyExploreIntro />
-
-      {/* 5. PROPERTY TYPES */}
+      {/* 4. PROPERTY TYPES */}
       <PropertyTypes />
 
-      {/* 6. LOCATION */}
+      {/* 5. ABOUT H&L GOA */}
+      <BuyAbout />
+
+      {/* 6. POPULAR PLACES */}
       <BuyLocations />
 
-      {/* 7. BUYER GUIDANCE */}
-      <BuyerGuidance />
-
-      {/* 8. DUE DILIGENCE */}
-      <DueDiligence />
-
-      {/* 9. WHY HOMES & LAND GOA */}
+      {/* 7. WHY BUY PROPERTY IN GOA */}
       <BuyWhyChooseUs />
 
-      {/* 10. BUYING PROCESS */}
-      <BuyProcess />
-
-      {/* 11. CTA, with the existing contact block directly below */}
-      <BuyCta />
-      {/* <ContactInfo showHeading={false} /> */}
-
-      {/* 12. FAQ */}
+      {/* 8. FAQ */}
       <FAQ
         faqs={buyFaqs}
         subtitle="Buyer Questions"
         title={
           <>
-            Frequently Asked Questions About{" "}
+            Frequently Asked{" "}
             <span className="italic text-rosegold-500 font-normal">
-              Buying Property in Goa
+              Questions
             </span>
           </>
         }
         ctaLabel="Enquire Now"
         ctaHref="/contacts"
       />
+
+      {/* 9. CTA */}
+      <BuyCta />
     </main>
   );
 }
