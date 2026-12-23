@@ -1,6 +1,6 @@
 "use client";
 // hello
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import "swiper/css";
@@ -44,6 +44,7 @@ interface Property {
 
 export default function UpcomingDetails() {
   const { slug } = useParams();
+  const router = useRouter();
   const [property, setProperty] = useState<Property | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -63,11 +64,16 @@ export default function UpcomingDetails() {
     fetch(`${process.env.NEXT_PUBLIC_API_BASE}/property/${slug}`)
       .then((res) => res.json())
       .then((data) => {
+        // Old URL (the slug was changed in admin): go to the current one
+        if (data?.slug && data.slug !== slug) {
+          router.replace(`/upcoming-projects/${data.slug}`);
+          return;
+        }
         setProperty(data);
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, [slug]);
+  }, [slug, router]);
 
   if (loading)
     return <p className="text-center mt-20 text-xl">Loading property...</p>;

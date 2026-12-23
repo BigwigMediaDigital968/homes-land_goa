@@ -38,6 +38,22 @@ type ArrayFields =
   | "nearby"
   | "extraHighlights";
 
+// Same rules as the backend's slugify, so the preview matches what is saved
+const slugify = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, "")
+    .trim()
+    .replace(/[\s_]+/g, "-")
+    .replace(/-+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const URL_PREFIX: Record<string, string> = {
+  Buy: "/buy/",
+  Rent: "/rent/",
+  Upcoming: "/upcoming-projects/",
+};
+
 // 🔹 Map technical field names → human labels
 const fieldLabels: Record<ArrayFields, string> = {
   highlights: "Highlights",
@@ -53,6 +69,7 @@ export default function PropertyForm({
 }: PropertyFormProps) {
   const [formData, setFormData] = useState<Partial<PropertyData>>({
     title: "",
+    slug: "",
     description: "",
     metaTitle: "",
     metaDescription: "",
@@ -77,11 +94,16 @@ export default function PropertyForm({
   const [existingImages, setExistingImages] = useState<string[]>([]);
   const [newImages, setNewImages] = useState<File[]>([]);
   const [loading, setLoading] = useState(false); // 🔹 loader
+  const [error, setError] = useState("");
+  // New property: the URL follows the title until the admin edits it.
+  // Existing property: the URL never changes unless edited by hand.
+  const [slugEdited, setSlugEdited] = useState(Boolean(property));
 
   useEffect(() => {
     if (property) {
       setFormData({
         title: property.title,
+        slug: property.slug,
         description: property.description,
         metaTitle: property.metaTitle,
         metaDescription: property.metaDescription,
@@ -113,7 +135,18 @@ export default function PropertyForm({
     >
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+      ...(name === "title" && !slugEdited && { slug: slugify(value) }),
+    }));
+  };
+
+  const handleSlugChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSlugEdited(true);
+    // Keep typing natural (allow a trailing "-"); clean fully on blur
+    const value = e.target.value.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+    setFormData((prev) => ({ ...prev, slug: value }));
   };
 
   const handleArrayChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -138,6 +171,7 @@ export default function PropertyForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true); // 🔹 start loader
+    setError("");
     try {
       const data = new FormData();
 
@@ -174,6 +208,11 @@ export default function PropertyForm({
       onClose();
     } catch (error) {
       console.error("Failed to submit property", error);
+      setError(
+        axios.isAxiosError(error) && error.response?.data?.message
+          ? error.response.data.message
+          : "Failed to save property",
+      );
     } finally {
       setLoading(false); // 🔹 stop loader
     }
@@ -192,6 +231,31 @@ export default function PropertyForm({
         />
 
         <div>
+          <label className="block font-medium mb-1">URL (slug)</label>
+          <div className="flex items-center rounded-lg border border-gray-300 focus-within:ring focus-within:ring-green-200">
+            <span className="pl-3 text-gray-500 whitespace-nowrap">
+              {URL_PREFIX[formData.purpose || ""] ?? "/"}
+            </span>
+            <input
+              type="text"
+              name="slug"
+              value={formData.slug || ""}
+              onChange={handleSlugChange}
+              onBlur={() =>
+                setFormData((prev) => ({ ...prev, slug: slugify(prev.slug || "") }))
+              }
+              className="w-full p-3 pl-1 rounded-lg outline-none"
+              required
+            />
+          </div>
+          {property && formData.slug !== property.slug && (
+            <p className="text-sm text-amber-600 mt-1">
+              The old URL {URL_PREFIX[property.purpose] ?? "/"}{property.slug} will redirect to the new one.
+            </p>
+          )}
+        </div>
+
+        <div>
           <label className="block font-medium mb-1">Description</label>
           <textarea
             name="description"
@@ -207,6 +271,7 @@ export default function PropertyForm({
       {/* Basic Info */}
       <div className="grid grid-cols-2 gap-4">
         <div>
+          <label className="block font-medium mb-1">Type</label>
           <select
             name="type"
             value={formData.type || ""}
@@ -225,6 +290,7 @@ export default function PropertyForm({
 
         {/* 🔹 Purpose dropdown (light background so options visible) */}
         <div>
+          <label className="block font-medium mb-1">Purpose</label>
           <select
             name="purpose"
             value={formData.purpose || ""}
@@ -239,12 +305,14 @@ export default function PropertyForm({
         </div>
 
         <InputField
+          label="Location"
           name="location"
           placeholder="Location"
           value={formData.location || ""}
           onChange={handleChange}
         />
         <InputField
+          label="Price"
           name="price"
           type="number"
           placeholder="Price"
@@ -252,6 +320,7 @@ export default function PropertyForm({
           onChange={handleChange}
         />
         <InputField
+          label="Bedrooms"
           name="bedrooms"
           type="number"
           placeholder="Bedrooms"
@@ -259,6 +328,7 @@ export default function PropertyForm({
           onChange={handleChange}
         />
         <InputField
+          label="Bathrooms"
           name="bathrooms"
           type="number"
           placeholder="Bathrooms"
@@ -266,6 +336,7 @@ export default function PropertyForm({
           onChange={handleChange}
         />
         <InputField
+          label="Area (sqft)"
           name="areaSqft"
           type="number"
           placeholder="Area (sqft)"
@@ -347,6 +418,7 @@ export default function PropertyForm({
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <InputField
+          label="Video Link"
           name="videoLink"
           type="text"
           placeholder="video link"
@@ -354,6 +426,7 @@ export default function PropertyForm({
           onChange={handleChange}
         />
         <InputField
+          label="Google Map URL"
           name="googleMapUrl"
           type="text"
           placeholder="googleMapUrl"
@@ -381,6 +454,8 @@ export default function PropertyForm({
         />
 
       </div>
+
+      {error && <p className="text-red-600 text-sm">{error}</p>}
 
       {/* Buttons */}
       <div className="flex justify-end gap-4 mt-6">

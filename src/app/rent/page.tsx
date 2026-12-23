@@ -55,8 +55,8 @@ export const metadata: Metadata = {
   },
 };
 
-// Listings are fetched on the server and refreshed every 5 minutes
-export const revalidate = 300;
+// Listings are fetched fresh on every request (no cache)
+export const dynamic = "force-dynamic";
 
 export default async function RentPage() {
   const properties = await getProperties("rent");

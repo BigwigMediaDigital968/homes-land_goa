@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
 
 import RentPropertyDetails from "../../../../components/rent/RentPropertyDetails";
@@ -16,14 +16,14 @@ type Params = Promise<{ slug: string }>;
 const DESCRIPTION_MAX = 155;
 
 /**
- * cache() shares one request between generateMetadata and the page, and the
- * fetch itself is cached for 5 minutes across requests.
+ * cache() shares one request between generateMetadata and the page. The
+ * fetch is not cached, so admin edits show up immediately.
  */
 const getProperty = cache(async (slug: string): Promise<Property | null> => {
   try {
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_API_BASE}/property/${slug}`,
-      { next: { revalidate: 300 } },
+      { cache: "no-store" },
     );
     if (!res.ok) return null;
 
@@ -110,6 +110,9 @@ export default async function RentDetailsPage({ params }: { params: Params }) {
   const property = await getProperty(slug);
 
   if (!property) notFound();
+
+  // Old URL (the slug was changed in admin): 308 to the current one
+  if (property.slug !== slug) permanentRedirect(`/rent/${property.slug}`);
 
   const url = `${SITE_URL}/rent/${property.slug}`;
   const images = property.images ?? [];

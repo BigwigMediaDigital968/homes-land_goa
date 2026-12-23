@@ -129,7 +129,7 @@ export function normalizeProperties(
 }
 
 /**
- * Server-side fetch, cached and refreshed every 5 minutes.
+ * Server-side fetch, not cached, so admin edits show up immediately.
  * Returns null on any failure so the page can fall back to a client fetch
  * instead of caching an empty listing.
  */
@@ -138,7 +138,7 @@ export async function getProperties(
 ): Promise<ListingProperty[] | null> {
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/property`, {
-      next: { revalidate: 300 },
+      cache: "no-store",
     });
     if (!res.ok) return null;
 

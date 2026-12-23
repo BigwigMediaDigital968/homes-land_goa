@@ -227,8 +227,8 @@ const realEstateAgentSchema = {
   ],
 };
 
-// Featured listings are fetched on the server and refreshed every 5 minutes
-export const revalidate = 300;
+// Featured listings are fetched fresh on every request (no cache)
+export const dynamic = "force-dynamic";
 
 const FEATURED_COUNT = 3;
 
