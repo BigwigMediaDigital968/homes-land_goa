@@ -21,7 +21,8 @@ interface PageHeroProps {
   title: React.ReactNode;
   /** Rendered as an <h2> directly under the title. */
   subtitle?: string;
-  description?: string;
+  /** One paragraph, or several. */
+  description?: string | string[];
   /** Home is prepended automatically. Last item = current page (no href). */
   breadcrumbs: PageHeroBreadcrumb[];
   /** Current page path (e.g. "/buy"), used as the last breadcrumb's URL in schema. */
@@ -153,12 +154,16 @@ export default function PageHero({
           )}
 
           {description && (
-            <p
-              className="hero-reveal mt-6 max-w-2xl font-sans text-base leading-relaxed text-white/80 sm:text-lg"
+            <div
+              className="hero-reveal mt-6 max-w-2xl space-y-4 font-sans text-base leading-relaxed text-white/80 sm:text-lg"
               style={{ "--reveal-delay": "320ms" } as React.CSSProperties}
             >
-              {description}
-            </p>
+              {(Array.isArray(description) ? description : [description]).map(
+                (paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ),
+              )}
+            </div>
           )}
 
           {(actions || primaryCta || secondaryCta) && (

@@ -19,6 +19,8 @@ interface FAQProps {
   ctaText?: string;
   ctaLabel?: string;
   ctaHref?: string;
+  /** "split": heading and call-out in a sticky left column, questions on the right. */
+  layout?: "centered" | "split";
 }
 
 export default function FAQ({
@@ -33,7 +35,9 @@ export default function FAQ({
   ctaText = "Our team is available to answer them and set up a viewing.",
   ctaLabel = "Talk to Our Team",
   ctaHref = "/contacts",
+  layout = "centered",
 }: FAQProps) {
+  const split = layout === "split";
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const containerRef = useRef<HTMLElement | null>(null);
@@ -65,9 +69,22 @@ export default function FAQ({
       ref={containerRef}
       className="relative w-full py-6 sm:py-12 md:py-20 bg-black-950 overflow-hidden text-fg"
     >
-      <div className="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
+      <div
+        className={`mx-auto px-6 lg:px-8 relative z-10 ${
+          split
+            ? "max-w-7xl grid gap-12 lg:grid-cols-12 lg:gap-16 lg:px-4"
+            : "max-w-4xl"
+        }`}
+      >
+        <div className={split ? "lg:col-span-4 lg:sticky lg:top-28 lg:self-start" : ""}>
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20 space-y-4">
+        <div
+          className={
+            split
+              ? "space-y-4"
+              : "text-center max-w-2xl mx-auto mb-16 sm:mb-20 space-y-4"
+          }
+        >
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -89,7 +106,9 @@ export default function FAQ({
             {title}
           </motion.h2>
 
-          <div className="w-12 h-[1px] bg-primary/60 mx-auto mt-6" />
+          <div className={`w-12 h-[1px] bg-primary/60 mt-6 ${split ? "" : "mx-auto"}`} />
+        </div>
+        {split && renderCallout()}
         </div>
 
         {/* Accordion Rows Grid Container */}
@@ -97,7 +116,9 @@ export default function FAQ({
           variants={containerVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="border-t border-rosegold-700/40 divide-y divide-rosegold-700/40"
+          className={`border-t border-rosegold-700/40 divide-y divide-rosegold-700/40 ${
+            split ? "lg:col-span-8" : ""
+          }`}
         >
           {faqs.map((faq, index) => {
             const isOpen = activeIndex === index;
@@ -119,11 +140,12 @@ export default function FAQ({
                     },
                   },
                 }}
-                className="py-6 sm:py-8 bg-transparent"
+                className={`${split ? "py-5 sm:py-6" : "py-6 sm:py-8"} bg-transparent`}
               >
                 <button
                   type="button"
                   onClick={() => toggleAccordion(index)}
+                  aria-expanded={activeIndex === index}
                   className="w-full flex items-start justify-between gap-6 text-left group cursor-pointer"
                 >
                   {/* Dynamic Serial Tag */}
@@ -180,17 +202,27 @@ export default function FAQ({
           })}
         </motion.div>
 
-        {/* Advisory Call-Out Box */}
-        <div className="mt-16 p-8 border border-rosegold-700/40 bg-black-900 text-center space-y-4">
+        {!split && renderCallout()}
+      </div>
+    </section>
+  );
+
+  function renderCallout() {
+    return (
+        <div
+          className={`border border-rosegold-700/40 bg-black-900 space-y-4 ${
+            split ? "mt-10 p-6 sm:p-8" : "mt-16 p-8 text-center"
+          }`}
+        >
           <p className=" text-[10px] tracking-[0.2em] uppercase text-rosegold-500 font-bold">
             Still have questions?
           </p>
 
-          <p className=" text-lg text-fg max-w-lg mx-auto leading-relaxed">
+          <p className={`text-lg text-fg max-w-lg leading-relaxed ${split ? "" : "mx-auto"}`}>
             {ctaText}
           </p>
 
-          <div className="pt-2 flex justify-center">
+          <div className={`pt-2 flex ${split ? "" : "justify-center"}`}>
             <Link href={ctaHref} className="w-full sm:w-auto">
               <button className="w-full sm:w-auto relative px-9 py-4.5 bg-primary hover:bg-primary-hover text-on-primary font-sans text-[10px] uppercase tracking-[0.25em] font-bold rounded-none transition-all duration-500 shadow-md flex items-center justify-center gap-2.5 group cursor-pointer border border-primary">
                 <span>{ctaLabel}</span>
@@ -199,7 +231,6 @@ export default function FAQ({
             </Link>
           </div>
         </div>
-      </div>
-    </section>
-  );
+    );
+  }
 }

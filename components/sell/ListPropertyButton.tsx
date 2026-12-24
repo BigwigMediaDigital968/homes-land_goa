@@ -17,7 +17,8 @@ const base =
 const variants = {
   primary:
     "border border-transparent bg-primary text-on-primary hover:bg-primary-hover",
-  outline: "border-2 border-fg bg-transparent text-fg hover:bg-primary/10",
+  // Dark fill keeps the label readable over hero and CTA photos
+  outline: "border-2 border-fg bg-black-950/50 text-fg hover:bg-primary/20",
 };
 
 /**

@@ -36,6 +36,8 @@
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Montserrat", "Helvetica Neue", sans-serif;
+  /* Without this, `font-serif` falls back to the browser's ui-serif/Georgia */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
 }
 
 /*

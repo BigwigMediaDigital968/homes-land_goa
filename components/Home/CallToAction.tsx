@@ -21,6 +21,8 @@ interface CallToActionProps {
   description?: string;
   primaryCta?: CtaLink;
   secondaryCta?: CtaLink & { showPhoneIcon?: boolean };
+  /** Replaces both CTA links, e.g. to include a modal trigger. */
+  actions?: React.ReactNode;
 }
 
 export default function CallToAction({
@@ -34,6 +36,7 @@ export default function CallToAction({
   description = "Tell us what you need, and our real estate agents in Goa will help you take the next step, whether you are buying, selling, or renting.",
   primaryCta = { label: "Explore Properties", href: "/buy" },
   secondaryCta = { label: "Contact Advisory", href: `tel:${BUSINESS.telephone}`, showPhoneIcon: true },
+  actions,
 }: CallToActionProps) {
   const containerRef = useRef(null);
   const inView = useInView(containerRef, { once: true, margin: "-15%" });
@@ -125,6 +128,10 @@ export default function CallToAction({
           variants={fadeUpVariants}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
         >
+          {actions}
+
+          {!actions && (
+          <>
           {/* Action 1: Private Booking */}
           <Link href={primaryCta.href} className="w-full sm:w-auto">
             <button className="w-full sm:w-auto relative px-9 py-4.5 bg-primary hover:bg-primary-hover text-on-primary font-sans text-[10px] uppercase tracking-[0.25em] font-bold rounded-none transition-all duration-500 shadow-md flex items-center justify-center gap-2.5 group cursor-pointer border border-primary">
@@ -142,6 +149,8 @@ export default function CallToAction({
               <span>{secondaryCta.label}</span>
             </button>
           </Link>
+          </>
+          )}
         </motion.div>
 
       </motion.div>

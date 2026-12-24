@@ -3,14 +3,14 @@ import banner from "../../../assets/sell-banner.jpg";
 import PageHero from "../../../components/ui/PageHero";
 import JsonLd from "../../../components/ui/JsonLd";
 import FAQ from "../../../components/ui/FAQ";
-import SellValuation from "../../../components/sell/SellValuation";
 import SellHeroActions from "../../../components/sell/SellHeroActions";
 import CallToAction from "../../../components/Home/CallToAction";
 import SellProcess from "../../../components/sell/SellProcess";
 import SellWhyChooseUs from "../../../components/sell/SellWhyChooseUs";
 import SellDocuments from "../../../components/sell/SellDocuments";
 import SellAreas from "../../../components/sell/SellAreas";
-import SellContact from "../../../components/sell/SellContact";
+import SellPropertyTypes from "../../../components/sell/SellPropertyTypes";
+import SellNri from "../../../components/sell/SellNri";
 import { sellFaqs } from "../../../components/sell/sellFaqs";
 import {
   faqSchema,
@@ -19,10 +19,9 @@ import {
 } from "@/lib/schema";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-const TITLE =
-  "Sell Property in Goa | Free Valuation | Homes & Land Goa";
+const TITLE = "List Your Property in Goa for Sale or Rent | Homes and Land";
 const DESCRIPTION =
-  "Looking to buy property in Goa? Explore villas, flats, and plots in prime locations across North and South Goa with Homes & Land Goa.";
+  "List your property in Goa for sale or rent. Free listing, screened buyers, and NRI support. Get a free valuation.";
 const HERO_ALT = "Villa listed for sale by Homes & Land Goa in Goa";
 
 export const metadata: Metadata = {
@@ -63,8 +62,8 @@ export default function SellPage() {
             path: "/sell",
             title: TITLE,
             description: DESCRIPTION,
-            serviceName: "Property Valuation and Selling in Goa",
-            serviceType: "Real estate selling and property valuation",
+            serviceName: "Property Listing for Sale or Rent in Goa",
+            serviceType: "Real estate listing, selling and property valuation",
           }),
           faqSchema(sellFaqs),
           realEstateAgentSchema(`${SITE_URL}/sell`, `${SITE_URL}${banner.src}`),
@@ -73,33 +72,36 @@ export default function SellPage() {
 
       {/* 1. HERO */}
       <PageHero
-        eyebrow="Sell Property in Goa"
-        title="Sell Property in Goa"
-        subtitle="Get a Property Valuation and Sell With Confidence"
-        description="Thinking about selling your property in Goa? We help you understand what it's worth, guide you through the documentation, and connect you with genuine buyers, whether you're looking to sell a house, a villa, or a plot."
+        eyebrow="Sell or Rent in Goa"
+        title="List Your Property in Goa, the Smart Way"
+        description={[
+          "Your property deserves more than a quick post and a long wait. When you list your property with Homes and Land Goa, you get practical advice, strong presentation, and help from the first call to the final signature.",
+          "From a family house in Siolim to a plot near Assagao, you can list your property for sale or find the right tenant.",
+          "Share a few details to find out what it is worth.",
+        ]}
         breadcrumbs={[{ label: "Sell" }]}
         path="/sell"
         image={{ src: banner, alt: HERO_ALT }}
         actions={<SellHeroActions />}
       />
 
-      {/* 2. PROPERTY VALUATION HIGHLIGHT */}
-      <SellValuation />
-
-      {/* 3. OUR SELLING PROCESS */}
-      <SellProcess />
-
-      {/* 4. WHY SELL WITH US */}
+      {/* 2. WHY LIST WITH US */}
       <SellWhyChooseUs />
 
-      {/* 5. WHAT YOU'LL NEED TO SELL PROPERTY IN GOA */}
+      {/* 3. PROPERTY TYPES YOU CAN SELL */}
+      <SellPropertyTypes />
+
+      {/* 4. HOW SELLING WORKS */}
+      <SellProcess />
+
+      {/* 5. DOCUMENTS NEEDED */}
       <SellDocuments />
 
-      {/* 6. AREAS WE COVER IN GOA */}
-      <SellAreas />
+      {/* 6. SELLING AS AN NRI */}
+      <SellNri />
 
-      {/* 7. GET IN TOUCH WITH US */}
-      <SellContact />
+      {/* 7. AREAS WE COVER */}
+      <SellAreas />
 
       {/* 8. FREQUENTLY ASKED QUESTIONS */}
       <FAQ
@@ -107,36 +109,24 @@ export default function SellPage() {
         subtitle="Seller Questions"
         title={
           <>
-            Frequently Asked Questions About{" "}
+            Frequently Asked{" "}
             <span className="italic text-rosegold-500 font-normal">
-              Selling Property in Goa
+              Questions
             </span>
           </>
         }
         ctaText="Our team is available to walk you through the process."
         ctaLabel="Browse our FAQ"
         ctaHref="/faq"
+        layout="split"
       />
 
       {/* 9. FINAL CTA */}
       <CallToAction
         eyebrow="Next Step"
-        title={
-          <>
-            Ready to Sell
-            <br />
-            <span className="font-serif font-normal italic text-fg">
-              Your Property in Goa?
-            </span>
-          </>
-        }
-        description="Get a property valuation, understand what documentation you'll need, and connect with genuine buyers. No obligation to move forward until you're ready."
-        primaryCta={{ label: "Get a Free Valuation", href: "/contacts" }}
-        secondaryCta={{
-          label: "Contact Us",
-          href: "tel:+919623858108",
-          showPhoneIcon: true,
-        }}
+        title="Ready to get started?"
+        description="Whether you plan to sell your property in Goa now or later, a valuation is a useful first step. If you have a second home that sits empty, you can list your property for rent. If you are ready to move on from it, you can list your property for sale. Not sure which suits you? Talk to us about both."
+        actions={<SellHeroActions />}
       />
     </main>
   );
