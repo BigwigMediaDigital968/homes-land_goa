@@ -42,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 // Posts are fetched on the server and refreshed every 5 minutes
-export const revalidate = 300;
+export const revalidate = 0;
 
 export default async function BlogsPage() {
   const posts = await getBlogs();

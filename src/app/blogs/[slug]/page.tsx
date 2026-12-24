@@ -11,7 +11,7 @@ type Params = Promise<{ slug: string }>;
 const DESCRIPTION_MAX = 155;
 
 // Posts are fetched on the server and refreshed every 5 minutes
-export const revalidate = 300;
+export const revalidate = 0;
 
 function buildDescription(blog: BlogPost) {
   const text = (blog.excerpt || blog.content.replace(/<[^>]*>/g, " "))

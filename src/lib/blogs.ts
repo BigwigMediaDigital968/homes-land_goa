@@ -30,7 +30,7 @@ const toListItem = (b: BlogListItem & { content?: string }): BlogListItem => ({
 });
 
 /**
- * Server-side fetch, cached and refreshed every 5 minutes.
+ * Server-side fetch, always fresh (no cache).
  * Returns null on failure so the page can fall back to a client fetch rather
  * than caching an empty index.
  */
@@ -38,7 +38,7 @@ export async function getBlogs(): Promise<BlogListItem[] | null> {
   try {
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_API_BASE}/blog/viewblog`,
-      { next: { revalidate: 300 } },
+      { cache: "no-store" },
     );
     if (!res.ok) return null;
 
@@ -62,13 +62,13 @@ export interface BlogPost extends BlogListItem {
 
 /**
  * cache() shares one request between generateMetadata and the page, and the
- * fetch itself is cached for 5 minutes across requests.
+ * fetch itself is not cached, so edits show immediately.
  */
 export const getBlog = cache(async (slug: string): Promise<BlogPost | null> => {
   try {
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_API_BASE}/blog/${slug}`,
-      { next: { revalidate: 300 } },
+      { cache: "no-store" },
     );
     if (!res.ok) return null;
 
@@ -80,7 +80,7 @@ export const getBlog = cache(async (slug: string): Promise<BlogPost | null> => {
 });
 
 /**
- * Related posts for a blog, cached for 5 minutes. Expects an array of posts
+ * Related posts for a blog, always fresh. Expects an array of posts
  * (same shape as /blog/viewblog). Returns [] on failure so the sidebar just
  * hides the section.
  */
@@ -88,7 +88,7 @@ export async function getRelatedBlogs(slug: string): Promise<BlogListItem[]> {
   try {
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_API_BASE}/blog/related/${slug}`,
-      { next: { revalidate: 300 } },
+      { cache: "no-store" },
     );
     if (!res.ok) return [];
 
