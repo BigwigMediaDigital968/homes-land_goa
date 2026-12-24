@@ -115,7 +115,7 @@ export default function BlogDetails({
               <div className="relative mt-10 aspect-[16/9] w-full overflow-hidden bg-surface-elevated">
                 <Image
                   src={blog.coverImage}
-                  alt={blog.title}
+                  alt={blog.coverImageAlt || blog.title}
                   fill
                   priority
                   sizes="(min-width: 1280px) 820px, (min-width: 1024px) 65vw, 100vw"

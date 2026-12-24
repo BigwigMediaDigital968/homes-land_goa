@@ -41,7 +41,7 @@ export async function generateMetadata({
   const title = `${blog.title} | ${SITE_NAME}`;
   const description = buildDescription(blog);
   const images = blog.coverImage
-    ? [{ url: blog.coverImage, alt: blog.title }]
+    ? [{ url: blog.coverImage, alt: blog.coverImageAlt || blog.title }]
     : [];
 
   return {
@@ -65,7 +65,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: images.map((img) => img.url),
+      images,
     },
   };
 }
@@ -95,7 +95,13 @@ export default async function BlogDetailsPage({ params }: { params: Params }) {
         isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
         breadcrumb: { "@id": `${url}#breadcrumb` },
         mainEntity: { "@id": `${url}#article` },
-        ...(blog.coverImage && { primaryImageOfPage: blog.coverImage }),
+        ...(blog.coverImage && {
+          primaryImageOfPage: {
+            "@type": "ImageObject",
+            url: blog.coverImage,
+            caption: blog.coverImageAlt || blog.title,
+          },
+        }),
       },
       {
         "@type": "BreadcrumbList",
@@ -118,7 +124,13 @@ export default async function BlogDetailsPage({ params }: { params: Params }) {
         description: buildDescription(blog),
         url,
         mainEntityOfPage: { "@id": `${url}#webpage` },
-        ...(blog.coverImage && { image: blog.coverImage }),
+        ...(blog.coverImage && {
+          image: {
+            "@type": "ImageObject",
+            url: blog.coverImage,
+            caption: blog.coverImageAlt || blog.title,
+          },
+        }),
         ...(blog.datePublished && { datePublished: blog.datePublished }),
         dateModified: blog.lastUpdated || blog.datePublished,
         ...(blog.tags.length && { keywords: blog.tags.join(", ") }),

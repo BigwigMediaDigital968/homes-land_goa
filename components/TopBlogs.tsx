@@ -10,6 +10,7 @@ interface Blog {
   slug: string;
   excerpt: string;
   coverImage: string;
+  coverImageAlt?: string;
   author: string;
   datePublished: string;
 }
@@ -73,7 +74,7 @@ export default function TopBlogs() {
             {blog.coverImage && (
               <Image
                 src={blog.coverImage}
-                alt={blog.title}
+                alt={blog.coverImageAlt || blog.title}
                 width={1200}
                 height={600}
                 className="object-cover "

@@ -13,6 +13,7 @@ export interface BlogFormPost {
   author: string;
   tags?: string[] | string;
   coverImage?: string;
+  coverImageAlt?: string;
   schemaMarkup?: string[];
   faqs?: { question: string; answer: string }[];
 }
@@ -68,6 +69,7 @@ export default function BlogFormModal({
     Array.isArray(existingBlog?.tags) ? existingBlog!.tags.join(", ") : (existingBlog?.tags as string) ?? "",
   );
   const [cover, setCover] = useState<File | null>(null);
+  const [coverAlt, setCoverAlt] = useState(existingBlog?.coverImageAlt ?? "");
   const [schemas, setSchemas] = useState<string[]>(existingBlog?.schemaMarkup?.length ? existingBlog.schemaMarkup : []);
   const [faqs, setFaqs] = useState(existingBlog?.faqs?.length ? existingBlog.faqs : []);
   const [showSettings, setShowSettings] = useState(true);
@@ -124,6 +126,7 @@ export default function BlogFormModal({
     body.append("author", author.trim());
     body.append("tags", tags);
     if (cover) body.append("coverImage", cover);
+    body.append("coverImageAlt", coverAlt.trim());
     // always sent (even empty) so removing every FAQ on edit clears them
     body.append("faqs", JSON.stringify(faqs));
     schemas.filter((s) => s.trim()).forEach((s) => body.append("schemaMarkup", s));
@@ -285,6 +288,10 @@ export default function BlogFormModal({
                   onChange={(e) => { const f = e.target.files?.[0]; if (f) { setCover(f); setDirty(true); } }} />
               </label>
               {coverPreview && <p className="mt-2 text-xs text-fg-muted">Click or drop to replace.</p>}
+              <label className={`${label} mt-4`} htmlFor="blog-cover-alt">Alt text</label>
+              <input id="blog-cover-alt" className={field} value={coverAlt} onChange={(e) => touch(setCoverAlt)(e.target.value)}
+                placeholder="e.g. Sea-view villa with pool in Assagao, North Goa" maxLength={150} />
+              <p className="mt-1 text-xs text-fg-muted">Describe the image for search engines and screen readers. Falls back to the title if empty.</p>
             </Section>
 
             <Section title="Publishing">

@@ -8,6 +8,7 @@ export interface BlogListItem {
   author: string;
   tags: string[];
   coverImage: string;
+  coverImageAlt?: string;
   datePublished: string;
 }
 
@@ -24,6 +25,7 @@ const toListItem = (b: BlogListItem & { content?: string }): BlogListItem => ({
   author: b.author,
   tags: b.tags ?? [],
   coverImage: b.coverImage,
+  coverImageAlt: b.coverImageAlt,
   datePublished: b.datePublished,
 });
 
