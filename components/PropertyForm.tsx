@@ -175,10 +175,10 @@ export default function PropertyForm({
     try {
       const data = new FormData();
 
+      // Send empty fields too: on edit, a cleared field (e.g. price → "On
+      // request") must reach the API, or it keeps the old value.
       Object.entries(formData).forEach(([key, value]) => {
-        if (value !== undefined && value !== null && value !== "") {
-          data.append(key, value.toString());
-        }
+        data.append(key, value == null ? "" : value.toString());
       });
 
       (Object.keys(arrayInputs) as ArrayFields[]).forEach((key) => {
