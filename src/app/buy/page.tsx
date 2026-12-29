@@ -54,16 +54,6 @@ export const metadata: Metadata = {
   },
 };
 
-const GOA_LOCATIONS = [
-  "All Locations",
-  "Panaji",
-  "Mapusa",
-  "Calangute",
-  "Tiswadi Taluka",
-  "Candolim",
-  "Baga",
-];
-
 // Listings are fetched fresh on every request (no cache)
 export const dynamic = "force-dynamic";
 
@@ -106,7 +96,6 @@ export default async function BuyPage() {
         purpose="buy"
         basePath="/buy"
         listingLabel="for sale"
-        locations={GOA_LOCATIONS}
         discovery={{ heading: "Browse by Type" }}
         listings={{
           eyebrow: "Current Listings",

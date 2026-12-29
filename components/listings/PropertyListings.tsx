@@ -23,6 +23,11 @@ import {
   type ListingPurpose,
 } from "@/lib/properties";
 import { ALL_TYPES, LISTING_TYPES } from "@/constants/propertyTypes";
+import {
+  ALL_LOCATIONS,
+  locationsIn,
+  matchesLocation,
+} from "@/constants/goaLocations";
 
 const PROPERTIES_PER_PAGE = 9;
 
@@ -45,8 +50,6 @@ interface PropertyListingsProps {
   basePath: "/buy" | "/rent" | "/upcoming-projects";
   /** Alt-text wording, e.g. "for sale" / "for rent". */
   listingLabel: string;
-  /** Adds a location dropdown when provided (first entry = "All Locations"). */
-  locations?: string[];
   /** Optional intro block above the filters (Buy uses one, Rent doesn't). */
   discovery?: Omit<SectionCopy, "eyebrow"> & { eyebrow?: string };
   listings: SectionCopy;
@@ -60,15 +63,12 @@ export default function PropertyListings({
   purpose,
   basePath,
   listingLabel,
-  locations,
   discovery,
   listings,
   noListings,
 }: PropertyListingsProps) {
-  const allLocations = locations?.[0] ?? "";
-
   const [selectedType, setSelectedType] = useState<string>(ALL_TYPES);
-  const [selectedLocation, setSelectedLocation] = useState(allLocations);
+  const [selectedLocation, setSelectedLocation] = useState(ALL_LOCATIONS);
   const [selectedBedrooms, setSelectedBedrooms] = useState(ANY_BEDROOMS);
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -146,17 +146,19 @@ export default function PropertyListings({
     [properties, selectedType],
   );
 
+  // And for locations: the Goa places named in the current listings.
+  const locationOptions = useMemo(
+    () => locationsIn(properties.map((p) => p.location)),
+    [properties],
+  );
+
   const filtered = properties.filter((p) => {
     // Exact: the admin form and backend only allow LISTING_TYPES
     const typeMatch = selectedType === ALL_TYPES || p.type === selectedType;
 
     const locationMatch =
-      !locations ||
-      selectedLocation === allLocations ||
-      p.location
-        ?.toLowerCase()
-        .trim()
-        .includes(selectedLocation.toLowerCase().trim());
+      selectedLocation === ALL_LOCATIONS ||
+      matchesLocation(p.location, selectedLocation);
 
     const bedroomMatch =
       selectedBedrooms === ANY_BEDROOMS ||
@@ -211,19 +213,22 @@ export default function PropertyListings({
           },
         ]
       : []),
-    ...(locations
+    ...(locationOptions.length > 0
       ? [
           {
             id: "location-filter",
             label: "Location",
             value: selectedLocation,
-            isDefault: selectedLocation === allLocations,
+            isDefault: selectedLocation === ALL_LOCATIONS,
             onChange: (value: string) => {
               setInteracted(true);
               setSelectedLocation(value);
               setCurrentPage(1);
             },
-            options: locations.map((loc) => ({ value: loc, label: loc })),
+            options: [ALL_LOCATIONS, ...locationOptions].map((loc) => ({
+              value: loc,
+              label: loc,
+            })),
           },
         ]
       : []),
@@ -234,7 +239,7 @@ export default function PropertyListings({
   const clearFilters = () => {
     setInteracted(true);
     setSelectedBedrooms(ANY_BEDROOMS);
-    setSelectedLocation(allLocations);
+    setSelectedLocation(ALL_LOCATIONS);
     // Also resets the page and clears ?type= from the URL
     selectType(ALL_TYPES);
   };
