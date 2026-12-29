@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Eye, ImagePlus, Pencil, Plus, Save, Trash2, X } from "lucide-react";
 import RichTextEditor from "./RichTextEditor";
 import { normalizeLegacyHtml } from "./legacy";
+import BlogContent from "../../../components/blogs/BlogContent";
+import { indexProperties, type BlogProperties } from "@/lib/properties";
 
 export interface BlogFormPost {
   title: string;
@@ -19,7 +21,7 @@ export interface BlogFormPost {
 }
 
 export interface BlogFormModalProps {
-  /** e.g. https://api.example.com  — endpoints used: POST /blog/add, PUT /blog/:slug, POST /blog/upload-image */
+  /** e.g. https://api.example.com  — endpoints used: POST /blog/add, PUT /blog/:slug, POST /blog/upload-image, GET /property */
   apiBase: string;
   /** Returns the admin Authorization header(s). */
   getAuthHeaders: () => Record<string, string>;
@@ -72,6 +74,8 @@ export default function BlogFormModal({
   const [coverAlt, setCoverAlt] = useState(existingBlog?.coverImageAlt ?? "");
   const [schemas, setSchemas] = useState<string[]>(existingBlog?.schemaMarkup?.length ? existingBlog.schemaMarkup : []);
   const [faqs, setFaqs] = useState(existingBlog?.faqs?.length ? existingBlog.faqs : []);
+  const [properties, setProperties] = useState<BlogProperties | null>(null);
+  const [propertiesFailed, setPropertiesFailed] = useState(false);
   const [showSettings, setShowSettings] = useState(true);
   const [preview, setPreview] = useState(false);
   const [dirty, setDirty] = useState(false);
@@ -101,6 +105,15 @@ export default function BlogFormModal({
     if (!res.ok) throw new Error(data.error || "Could not load the media library");
     return data as { items: { url: string; name?: string }[]; next: string | null };
   }, [apiBase, getAuthHeaders]);
+
+  const loadProperties = useCallback(() => {
+    setPropertiesFailed(false);
+    fetch(`${apiBase}/property`)
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((data) => setProperties(indexProperties(data)))
+      .catch(() => setPropertiesFailed(true));
+  }, [apiBase]);
+  useEffect(loadProperties, [loadProperties]);
 
   const close = () => {
     if (dirty && !confirm("You have unsaved changes. Leave without saving?")) return;
@@ -201,7 +214,9 @@ export default function BlogFormModal({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={coverPreview} alt="" className="mt-8 aspect-[16/9] w-full object-cover" />
               )}
-              <div className="rte-content mt-10" dangerouslySetInnerHTML={{ __html: content }} />
+              <div className="mt-10">
+                <BlogContent html={content} properties={properties ?? {}} />
+              </div>
               {faqs.some((f) => f.question && f.answer) && (
                 <section className="mt-12">
                   <h2 className="mb-4 text-[11px] font-bold uppercase tracking-[0.3em] text-primary">Frequently Asked Questions</h2>
@@ -239,7 +254,8 @@ export default function BlogFormModal({
               className="min-w-0 flex-1 bg-transparent text-fg focus:outline-none read-only:cursor-not-allowed read-only:opacity-70"
             />
           </div>
-          <RichTextEditor value={content} onChange={touch(setContent)} onUploadImage={uploadImage} onListImages={listImages}
+          <RichTextEditor value={content} onChange={touch(setContent)} onUploadImage={uploadImage} onListImages={listImages} 
+            properties={properties} propertiesFailed={propertiesFailed} onLoadProperties={loadProperties}
             placeholder="Start writing your post… paste from Google Docs, Word or any website" />
           </div>
         </main>

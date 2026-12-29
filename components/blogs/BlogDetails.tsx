@@ -11,14 +11,15 @@ import {
 } from "lucide-react";
 
 import ContactInfo from "../ContactInfo";
+import BlogContent from "./BlogContent";
 import "@/features/blog-editor/rich-editor.css";
-import { normalizeLegacyHtml } from "@/features/blog-editor/legacy";
 import {
   formatBlogDate,
   readingMinutes,
   type BlogListItem,
   type BlogPost,
 } from "@/lib/blogs";
+import type { BlogProperties } from "@/lib/properties";
 import { BUSINESS } from "@/lib/site";
 
 const eyebrowClass =
@@ -30,9 +31,12 @@ const focusClass =
 export default function BlogDetails({
   blog,
   related,
+  properties,
 }: {
   blog: BlogPost;
   related: BlogListItem[];
+  /** Properties placed inside the post, keyed by id. */
+  properties: BlogProperties;
 }) {
   const published = formatBlogDate(blog.datePublished);
   const minutes = readingMinutes(blog.content);
@@ -124,10 +128,9 @@ export default function BlogDetails({
               </div>
             )}
 
-            <div
-              className="rte-content mt-12 w-full max-w-5xl"
-              dangerouslySetInnerHTML={{ __html: normalizeLegacyHtml(blog.content) }}
-            />
+            <div className="mt-12 w-full max-w-5xl">
+              <BlogContent html={blog.content} properties={properties} />
+            </div>
 
             {blog.faqs.length > 0 && (
               <section aria-labelledby="blog-faqs" className="mt-14 max-w-5xl">

@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { EditorContent, useEditor, useEditorState, type Editor } from "@tiptap/react";
 import {
-  AlignCenter, AlignJustify, AlignLeft, AlignRight, Baseline, Bold, Code,
+  AlignCenter, AlignJustify, AlignLeft, AlignRight, Baseline, Bold, Building2, Code,
   FileCode, Highlighter, ImagePlus, IndentDecrease, IndentIncrease, Italic,
   Link2, List, ListChecks, ListOrdered, Maximize2, Minimize2, Minus,
   Quote, Redo2, RemoveFormatting, SquareCode, Strikethrough, Subscript,
@@ -14,6 +14,9 @@ import LinkDialog from "./LinkDialog";
 import SourceEditor from "./SourceEditor";
 import { formatHtml } from "./html";
 import ImageDialog, { type LibraryPage } from "./ImageDialog";
+import PropertyDialog from "./PropertyDialog";
+import { PropertyContext } from "./PropertyView";
+import type { BlogProperties } from "@/lib/properties";
 import "./rich-editor.css";
 
 export interface RichTextEditorProps {
@@ -24,6 +27,11 @@ export interface RichTextEditorProps {
   onUploadImage: (file: File) => Promise<string>;
   /** Optional: list previously uploaded images (enables the Media library tab). */
   onListImages?: (cursor?: string) => Promise<LibraryPage>;
+  /** Properties that can be placed in the post; null until loaded. */
+  properties: BlogProperties | null;
+  propertiesFailed: boolean;
+  /** Called when the picker opens without properties, to load them again. */
+  onLoadProperties: () => void;
   placeholder?: string;
 }
 
@@ -178,9 +186,9 @@ function ColorPop({
 }
 
 function Toolbar({
-  editor, onPickImage, onOpenLink, sourceMode, onToggleSource, fullscreen, onToggleFullscreen,
+  editor, onPickImage, onOpenLink, onOpenProperty, sourceMode, onToggleSource, fullscreen, onToggleFullscreen,
 }: {
-  editor: Editor; onPickImage: () => void; onOpenLink: () => void; sourceMode: boolean; onToggleSource: () => void;
+  editor: Editor; onPickImage: () => void; onOpenLink: () => void; onOpenProperty: () => void; sourceMode: boolean; onToggleSource: () => void;
   fullscreen: boolean; onToggleFullscreen: () => void;
 }) {
   // re-render only when something the toolbar shows actually changes
@@ -275,6 +283,7 @@ function Toolbar({
                   onSubmit={(u) => { cmd().setYoutubeVideo({ src: u }).run(); close(); }} />
               )}
             </Pop>
+            <Btn label="Insert properties" onClick={onOpenProperty}><Building2 size={16} /></Btn>
             <Btn label="Insert table" active={s.inTable} onClick={() => cmd().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}><TableIcon size={16} /></Btn>
           </>
         )}
@@ -306,7 +315,8 @@ function Toolbar({
 }
 
 export default function RichTextEditor({
-  value, onChange, onUploadImage, onListImages, placeholder = "Start writing your post…",
+  value, onChange, onUploadImage, onListImages, properties, propertiesFailed, onLoadProperties,
+  placeholder = "Start writing your post…",
 }: RichTextEditorProps) {
   const [sourceMode, setSourceMode] = useState(false);
   const [source, setSource] = useState("");
@@ -315,6 +325,7 @@ export default function RichTextEditor({
   const [error, setError] = useState("");
   const [imageDialog, setImageDialog] = useState<null | { initial?: Record<string, unknown>; replace?: boolean }>(null);
   const [linkDialog, setLinkDialog] = useState(false);
+  const [propertyDialog, setPropertyDialog] = useState<null | { editing?: { pos: number; ids: string[] } }>(null);
   const editorRef = useRef<Editor | null>(null);
   const uploadRef = useRef(onUploadImage);
   uploadRef.current = onUploadImage;
@@ -390,6 +401,19 @@ export default function RichTextEditor({
     return () => document.removeEventListener("keydown", key);
   }, [fullscreen]);
 
+  const openProperties = useCallback((editing?: { pos: number; ids: string[] }) => {
+    if (!properties) onLoadProperties();
+    setPropertyDialog({ editing });
+  }, [properties, onLoadProperties]);
+  const propertyContext = useMemo(
+    () => ({
+      properties,
+      failed: propertiesFailed,
+      onEdit: (pos: number, ids: string[]) => openProperties({ pos, ids }),
+    }),
+    [properties, propertiesFailed, openProperties],
+  );
+
   if (!editor) return <div className="rte-root" style={{ minHeight: 480 }} />;
 
   const toggleSource = () => {
@@ -408,10 +432,15 @@ export default function RichTextEditor({
     <div className={`rte-root${fullscreen ? " rte-fullscreen" : ""}`}>
       <Toolbar
         editor={editor} onPickImage={() => setImageDialog({})} onOpenLink={() => setLinkDialog(true)}
+        onOpenProperty={() => openProperties()}
         sourceMode={sourceMode} onToggleSource={toggleSource}
         fullscreen={fullscreen} onToggleFullscreen={() => setFullscreen((f) => !f)}
       />
       {linkDialog && <LinkDialog editor={editor} onClose={() => setLinkDialog(false)} />}
+      {propertyDialog && (
+        <PropertyDialog editor={editor} properties={properties} failed={propertiesFailed}
+          editing={propertyDialog.editing} onClose={() => setPropertyDialog(null)} />
+      )}
 
       {imageDialog && (
         <ImageDialog editor={editor} initial={imageDialog.initial} replace={imageDialog.replace} onClose={() => setImageDialog(null)} onUpload={onUploadImage} onList={onListImages} />
@@ -425,7 +454,9 @@ export default function RichTextEditor({
         />
       ) : (
         <div className="rte-area" onClick={() => editor.chain().focus().run()}>
-          <EditorContent editor={editor} className="rte-content" />
+          <PropertyContext.Provider value={propertyContext}>
+            <EditorContent editor={editor} className="rte-content" />
+          </PropertyContext.Provider>
         </div>
       )}
 

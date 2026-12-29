@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import BlogDetails from "../../../../components/blogs/BlogDetails";
 import JsonLd from "../../../../components/ui/JsonLd";
 import { getBlog, getRelatedBlogs, type BlogPost } from "@/lib/blogs";
+import { getBlogProperties } from "@/lib/properties";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 type Params = Promise<{ slug: string }>;
@@ -78,6 +79,8 @@ export default async function BlogDetailsPage({ params }: { params: Params }) {
   ]);
 
   if (!blog) notFound();
+
+  const properties = await getBlogProperties(blog.content);
 
   const url = `${SITE_URL}/blogs/${blog.slug}`;
 
@@ -162,7 +165,7 @@ export default async function BlogDetailsPage({ params }: { params: Params }) {
   return (
     <>
       <JsonLd data={schema} />
-      <BlogDetails blog={blog} related={related} />
+      <BlogDetails blog={blog} related={related} properties={properties} />
     </>
   );
 }

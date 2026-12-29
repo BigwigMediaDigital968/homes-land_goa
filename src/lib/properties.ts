@@ -128,6 +128,55 @@ export function normalizeProperties(
     .map(toListing);
 }
 
+/** Where each purpose's detail pages live, and its image alt-text wording. */
+const PURPOSE_PAGES: Record<string, { basePath: string; listingLabel: string }> = {
+  buy: { basePath: "/buy", listingLabel: "for sale" },
+  rent: { basePath: "/rent", listingLabel: "for rent" },
+  upcoming: { basePath: "/upcoming-projects", listingLabel: "upcoming project" },
+};
+
+/** PropertyCard props of the listed properties, keyed by id. */
+export type BlogProperties = Record<
+  string,
+  { property: ListingProperty; basePath: string; listingLabel: string }
+>;
+
+/** Most properties one block in a blog post can hold. */
+export const MAX_BLOG_PROPERTIES = 3;
+
+/** The div the blog editor saves for a property block; captures its ids ("a,b"). */
+export const PROPERTY_EMBED =
+  /<div[^>]*\sdata-property-id="([^"]+)"[^>]*>\s*<\/div>/g;
+
+/** Every property that has a public page, ready for its card. */
+export function indexProperties(data: unknown): BlogProperties {
+  const found: BlogProperties = {};
+  if (!Array.isArray(data)) return found;
+
+  for (const p of data as ListingProperty[]) {
+    const page = PURPOSE_PAGES[p.purpose?.toLowerCase() ?? ""];
+    if (page) found[p._id] = { property: toListing(p), ...page };
+  }
+  return found;
+}
+
+/**
+ * Current details for the property blocks in a blog post. Posts without any
+ * make no request; on failure the cards are left out.
+ */
+export async function getBlogProperties(html: string): Promise<BlogProperties> {
+  if (html.search(PROPERTY_EMBED) === -1) return {};
+
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE}/property`, {
+      cache: "no-store",
+    });
+    return res.ok ? indexProperties(await res.json()) : {};
+  } catch {
+    return {};
+  }
+}
+
 /**
  * Server-side fetch, not cached, so admin edits show up immediately.
  * Returns null on any failure so the page can fall back to a client fetch

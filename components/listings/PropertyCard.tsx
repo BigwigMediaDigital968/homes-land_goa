@@ -23,6 +23,8 @@ interface PropertyCardProps {
   basePath: string;
   /** Used in the image alt text, e.g. "for sale" / "for rent". */
   listingLabel?: string;
+  /** Photo beside the text once the surrounding @container has room for it. */
+  wide?: boolean;
 }
 
 import { toPositiveNumber as toPositive } from "@/lib/properties";
@@ -31,6 +33,7 @@ export default function PropertyCard({
   property: p,
   basePath,
   listingLabel = "for sale",
+  wide = false,
 }: PropertyCardProps) {
   const href = `${basePath}/${p.slug}`;
   const bedrooms = toPositive(p.bedrooms);
@@ -44,9 +47,17 @@ export default function PropertyCard({
   } - ${p.title}`;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden border border-border bg-surface transition-colors duration-300 hover:border-primary/60">
+    <article
+      className={`group relative flex h-full flex-col overflow-hidden border border-border bg-surface transition-colors duration-300 hover:border-primary/60 ${
+        wide ? "@xl:flex-row" : ""
+      }`}
+    >
       {/* Image */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-elevated">
+      <div
+        className={`relative aspect-[4/3] w-full overflow-hidden bg-surface-elevated ${
+          wide ? "@xl:aspect-auto @xl:min-h-80 @xl:w-1/2 @xl:shrink-0" : ""
+        }`}
+      >
         {p.images?.[0] ? (
           <Image
             src={p.images[0]}
@@ -75,7 +86,7 @@ export default function PropertyCard({
       </div>
 
       {/* Body */}
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
+      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
         {p.location && (
           <p className="flex items-center gap-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.15em] text-primary">
             <MapPin aria-hidden className="h-3.5 w-3.5 shrink-0" />
@@ -124,7 +135,7 @@ export default function PropertyCard({
         )}
 
         {/* Price + CTA pinned to the bottom so cards align in a row */}
-        <div className="mt-auto flex items-end justify-between gap-4 border-t border-border pt-5">
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-4 border-t border-border pt-5">
           <div className="pt-1">
             <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-fg-muted">
               Price

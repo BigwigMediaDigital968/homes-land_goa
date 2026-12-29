@@ -1,5 +1,6 @@
-import { ReactNodeViewRenderer } from "@tiptap/react";
+import { Node, ReactNodeViewRenderer } from "@tiptap/react";
 import ImageView from "./ImageView";
+import PropertyView from "./PropertyView";
 import StarterKit from "@tiptap/starter-kit";
 import Image, { type ImageOptions } from "@tiptap/extension-image";
 import TextAlign from "@tiptap/extension-text-align";
@@ -61,8 +62,49 @@ const RichImage = Image.extend<ImageOptions & { onEdit: (replace: boolean) => vo
   },
 });
 
+/**
+ * 1 to 3 recommended properties, saved as <div data-property-id="id,id"></div>.
+ * The page swaps the div for live property cards (see BlogContent). Its own
+ * group keeps it at the top level (see TopLevel), because the post's HTML is
+ * split at these divs.
+ */
+const Property = Node.create({
+  name: "property",
+  group: "topLevel",
+  atom: true,
+  draggable: true,
+  addAttributes() {
+    return {
+      ids: {
+        default: [],
+        parseHTML: (el) => (el.getAttribute("data-property-id") ?? "").split(",").filter(Boolean),
+        renderHTML: ({ ids }) => ({ "data-property-id": ids.join(",") }),
+      },
+    };
+  },
+  parseHTML() {
+    return [{ tag: "div[data-property-id]" }];
+  },
+  renderHTML({ HTMLAttributes }) {
+    return ["div", HTMLAttributes];
+  },
+  addNodeView() {
+    return ReactNodeViewRenderer(PropertyView);
+  },
+});
+
+/** StarterKit's document, plus blocks that may only sit at the top level. */
+const TopLevel = Node.create({
+  name: "doc",
+  topNode: true,
+  content: "(block | topLevel)+",
+});
+
 export const buildExtensions = (placeholder: string, onEditImage: (replace: boolean) => void) => [
+  TopLevel,
+  Property,
   StarterKit.configure({
+    document: false,
     heading: { levels: [1, 2, 3, 4, 5, 6] },
     link: { openOnClick: false, autolink: true, HTMLAttributes: { target: null, rel: null } },
   }),
